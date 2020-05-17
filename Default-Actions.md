@@ -1,0 +1,31 @@
+These are the types of completion and the actions and keybindings for them that come with `embark` by default. In a few cases the action is not simply a built-in Emacs command, so we list a one-sentence description instead.
+
+## General
+- `i`: insert target in previously selected buffer
+- `w`: save target in kill-ring
+- `C-g`: cancel action
+
+## File
+- `f`: `find-file`
+- `o`: `find-file-other-window`
+- `d`: `delete-file`
+- `r`: `rename-file`
+- `c`: `copy-file`
+- `!`: `shell-command`
+- `&`: `async-shell-command`
+- `=`: `ediff-files`
+- `e`: Open eshell in directory of target
+
+## Buffer
+- `k`: `kill-buffer`
+- `b`: `switch-to-buffer`
+- `o`: `switch-to-buffer-other-window`
+- `q`: `bury-buffer`
+- `r`: rename buffer
+- `=`: `ediff-buffers`
+
+## Symbol (commands, functions & variables)
+- `h`: describe symbol
+- `c`: lookup command in Emacs info manual
+- `s`: lookup symbol in Elisp info manual
+- `d`: goto definition
