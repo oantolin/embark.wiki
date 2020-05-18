@@ -37,14 +37,13 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
 
 ```el
 (use-package embark
-  :after (sudo-edit vlf magit)
+  :after (sudo-edit vlf)
   :bind
   (:map
    minibuffer-local-completion-map
    ("M-o" . embark-act)
    :map embark-file-map
    ("s" . sudo-edit)
-   ("g" . magit-status)
    ("l" . vlf))
   :quelpa
   (embark :repo "oantolin/embark" :fetcher github))
