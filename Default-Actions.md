@@ -29,3 +29,10 @@ These are the types of completion and the actions and keybindings for them that 
 - `c`: lookup command in Emacs info manual
 - `s`: lookup symbol in Elisp info manual
 - `d`: goto definition
+
+## Packages
+- `h`: `describe-package`
+- `i`: `package-install`
+- `d`: `package-delete`
+- `r`: `package-reinstall`
+- `u`: use `browse-url` to open the package homepage
