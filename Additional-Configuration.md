@@ -1,1 +1,29 @@
-This page suggests some additional configuration that might be useful to use with `embark`.
+This page lists example of additional configuration that might be useful to use with `embark`.
+
+## Exiting the minibuffer without prefix keys
+
+For some actions you might find you almost always want to exit the minibuffer afterwards and want a short keybinding without any `C-u`'s. For example @protesilaos likes exiting the minibuffer after inserting the target into the previously selected buffer and [wrote this configuration](https://protesilaos.com/dotemacs/#h:e97988bc-fd77-4dca-b74a-0897087624bd) to achieve it:
+
+(use-package embark
+  :load-path "~/.emacs.d/prot-dev/embark/"
+  :config
+  (defun prot/embark-insert-exit ()
+    "Like `embark-insert' but exits current recursive minibuffer."
+    (interactive)
+    (with-minibuffer-selected-window (insert (embark-target)))
+    (abort-recursive-edit))
+
+  (defun prot/embark-insert-exit-all ()
+    "Like `embark-insert' but exits all recursive minibuffers."
+    (interactive)
+    (with-minibuffer-selected-window (insert (embark-target)))
+    (top-level))
+
+  :bind (:map minibuffer-local-completion-map
+              ("M-o" . embark-act)
+              :map embark-general-map
+              ("m" . prot/embark-insert-exit)
+              ("j" . prot/embark-insert-exit-all)
+              ("h" . embark-describe-symbol)))
+
+Notice how he also makes `embark-describe-symbol` always accesible by binding it in the general map.
