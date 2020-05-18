@@ -4,6 +4,7 @@ This page lists example of additional configuration that might be useful to use 
 
 For some actions you might find you almost always want to exit the minibuffer afterwards and want a short keybinding without any `C-u`'s. For example @protesilaos likes exiting the minibuffer after inserting the target into the previously selected buffer and [wrote this configuration](https://protesilaos.com/dotemacs/#h:e97988bc-fd77-4dca-b74a-0897087624bd) to achieve it:
 
+```elisp
 (use-package embark
   :load-path "~/.emacs.d/prot-dev/embark/"
   :config
@@ -25,5 +26,6 @@ For some actions you might find you almost always want to exit the minibuffer af
               ("m" . prot/embark-insert-exit)
               ("j" . prot/embark-insert-exit-all)
               ("h" . embark-describe-symbol)))
+```
 
 Notice how he also makes `embark-describe-symbol` always accesible by binding it in the general map.
