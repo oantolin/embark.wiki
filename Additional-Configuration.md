@@ -29,3 +29,21 @@ For some actions you might find you almost always want to exit the minibuffer af
 ```
 
 Notice how he also makes `embark-describe-symbol` always accesible by binding it in the general map.
+
+
+## Bind commands from external packages 
+
+Don't forget you have to install them as well as `quelpa-use-package` to use `:quelpa` keyword for package installation
+
+```el
+(use-package embark
+  :after (sudo-edit vlf magit)
+  :bind
+  (:map embark-file-map
+        ("s" . sudo-edit)
+        ("g" . magit-status)
+        ("l" . vlf))
+  :quelpa
+  (embark :repo "oantolin/embark" :fetcher github))
+```
+  
