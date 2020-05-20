@@ -2,7 +2,7 @@ This page lists example of additional configuration that might be useful to use 
 
 ## Exiting the minibuffer without prefix keys
 
-For some actions you might find you almost always want to exit the minibuffer afterwards and want a short keybinding without any `C-u`'s. For example @protesilaos likes exiting the minibuffer after inserting the target into the previously selected buffer and [wrote this configuration](https://protesilaos.com/dotemacs/#h:e97988bc-fd77-4dca-b74a-0897087624bd) to achieve it:
+For some actions you might find you almost always want to exit the minibuffer afterwards. For example @protesilaos likes exiting the minibuffer after inserting the target into the previously selected buffer and [wrote this configuration](https://protesilaos.com/dotemacs/#h:e97988bc-fd77-4dca-b74a-0897087624bd) to achieve it:
 
 ```elisp
 (use-package embark
@@ -47,4 +47,15 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
    ("l" . vlf))
   :quelpa
   (embark :repo "oantolin/embark" :fetcher github))
+```
+
+## Magit status of repo containing a given file
+
+You can bind this action in `embark-file-map` to run `magit-status` on the git repo containing the target file:
+
+```elisp
+(defun embark-magit-status ()
+  "Run `magit-status` on repo containing the embark target."
+  (interactive)
+  (magit-status (locate-dominating-file (embark-target) ".git")))
 ```
