@@ -59,3 +59,13 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
   (interactive)
   (magit-status (locate-dominating-file (embark-target) ".git")))
 ```
+
+## Show which key help for embark commands immediately 
+
+```elisp
+(advice-add #'embark--start
+            :after
+            (defun embark-wk-help+ (&rest _)
+              (let ((which-key-show-transient-maps t))
+                (which-key--update))))
+```
