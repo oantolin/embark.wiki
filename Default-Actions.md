@@ -9,26 +9,33 @@ These are the types of completion and the actions and keybindings for them that 
 - `f`: `find-file`
 - `o`: `find-file-other-window`
 - `d`: `delete-file`
+- `D`: `delete-directory`
 - `r`: `rename-file`
 - `c`: `copy-file`
 - `!`: `shell-command`
 - `&`: `async-shell-command`
 - `=`: `ediff-files`
 - `e`: Open eshell in directory of target
+- `+`: `make-directory`
+- `I`: insert relative path
+- `W`: save relative path
 
 ## Buffer
 - `k`: `kill-buffer`
 - `b`: `switch-to-buffer`
 - `o`: `switch-to-buffer-other-window`
-- `q`: `bury-buffer`
+- `z`:  bury buffer
+- `q`: kill buffer and window
 - `r`: rename buffer
 - `=`: `ediff-buffers`
+- `|`: shell command on buffer
 
 ## Symbol (commands, functions & variables)
 - `h`: describe symbol
 - `c`: lookup command in Emacs info manual
 - `s`: lookup symbol in Elisp info manual
 - `d`: goto definition
+- `e`: `eval-expression`
 
 ## Packages
 - `h`: `describe-package`
