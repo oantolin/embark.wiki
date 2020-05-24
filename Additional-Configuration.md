@@ -63,7 +63,7 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
 ## Show which key help for embark commands immediately 
 
 ```elisp
-(advice-add #'embark--start
+(advice-add #'embark--bind-actions
             :after
             (defun embark-wk-help+ (&rest _)
               (let ((which-key-show-transient-maps t))
