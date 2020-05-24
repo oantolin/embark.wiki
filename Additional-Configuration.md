@@ -70,6 +70,6 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
                 (which-key--update))))
 
 (advice-add #'which-key--echo :before-until
-               (defun which-key@not-in-mini (&rest _)
+               (defun which-key@minibufferp (&rest _)
                  (minibufferp)))
 ```
