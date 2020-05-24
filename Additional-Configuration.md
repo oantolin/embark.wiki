@@ -63,11 +63,16 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
 ## Use which key like a key menu prompt
 
 ```elisp
-(advice-add #'embark--bind-actions
-            :after
-            (defun embark-wk@show-immediately (&rest _)
-              (let ((which-key-show-transient-maps t))
-                (which-key--update))))
+(defun embark-wk@show-help (&rest _)
+  (when (memq this-command '(embark-act embark-exit-and-act))
+    (let ((which-key-show-transient-maps t))
+      (which-key--update))))
+
+(dolist (fun '(universal-argument
+               digit-argument
+               negative-argument
+               embark--bind-actions))
+  (advice-add fun :after #'embark-wk@show-help))
 
 (advice-add #'which-key--echo :before-until
                (defun which-key@minibufferp (&rest _)
