@@ -60,12 +60,16 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
   (magit-status (locate-dominating-file (embark-target) ".git")))
 ```
 
-## Show which key help for embark commands immediately 
+## Use which key like a key menu prompt
 
 ```elisp
 (advice-add #'embark--bind-actions
             :after
-            (defun embark-wk-help+ (&rest _)
+            (defun embark-wk@show-immediately (&rest _)
               (let ((which-key-show-transient-maps t))
                 (which-key--update))))
+
+(advice-add #'which-key--echo :before-until
+               (defun which-key@not-in-mini (&rest _)
+                 (minibufferp)))
 ```
