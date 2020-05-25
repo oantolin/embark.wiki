@@ -77,6 +77,10 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
             (kill-local-variable 'which-key-persistent-popup)
             (unless which-key-persistent-popup
               (which-key--hide-popup))))
+
+(advice-add #'which-key--echo :before-until
+               (defun which-key@minibufferp (&rest _)
+                 (minibufferp)))
 ```
 
 The value of `which-key-replacement-alist` is to omit all the commands that just set the prefix argument for the next command.
