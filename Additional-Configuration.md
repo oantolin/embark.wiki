@@ -63,14 +63,20 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
 ## Use which key like a key menu prompt
 
 ```elisp
-(defun embark-which-key ()
-  (let ((which-key-show-transient-maps t)
-        (which-key-replacement-alist
-         (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-u$" . nil) . ignore)
-               which-key-replacement-alist)))
-    (which-key--update)))
+(setq embark-indicator
+      (defun embark-which-key-setup ()
+        (let ((which-key-show-transient-maps t)
+              (which-key-replacement-alist
+               (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-u$" . nil) . ignore)
+                     which-key-replacement-alist)))
+          (setq-local which-key-persistent-popup t)
+          (which-key--update))))
 
-(setq embark-indicator #'embark-which-key)
+(add-hook 'embark-pre-action-hook
+          (defun embark-which-key-tear-down ()
+            (kill-local-variable 'which-key-persistent-popup)
+            (unless which-key-persistent-popup
+              (which-key--hide-popup))))
 ```
 
-The value of `which-key-replacement-alist` is to omit the all the commands that just set the prefix argument for the next command.
+The value of `which-key-replacement-alist` is to omit all the commands that just set the prefix argument for the next command.
