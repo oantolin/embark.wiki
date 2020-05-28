@@ -69,18 +69,16 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
               (which-key-replacement-alist
                (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-u$" . nil) . ignore)
                      which-key-replacement-alist)))
+          (setq-local which-key-show-prefix nil)
           (setq-local which-key-persistent-popup t)
           (which-key--update))))
 
 (add-hook 'embark-pre-action-hook
           (defun embark-which-key-tear-down ()
             (kill-local-variable 'which-key-persistent-popup)
+            (kill-local-variable 'which-key-show-prefix)
             (unless which-key-persistent-popup
               (which-key--hide-popup))))
-
-(advice-add #'which-key--echo :before-until
-               (defun which-key@minibufferp (&rest _)
-                 (minibufferp)))
 ```
 
 The value of `which-key-replacement-alist` is to omit all the commands that just set the prefix argument for the next command.
