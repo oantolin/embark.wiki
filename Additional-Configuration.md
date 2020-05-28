@@ -87,6 +87,7 @@ The value of `which-key-replacement-alist` is to omit all the commands that just
 
 # Keep the occur window open and selected
 
+```elisp
 (add-hook 'embark-occur-mode-hook
           (defun embark-occur-setup+ ()
             (set-window-dedicated-p (selected-window) 'yes)))
@@ -103,3 +104,4 @@ The value of `which-key-replacement-alist` is to omit all the commands that just
             (when (window-live-p embark-prev-occur-window+)
               (select-window embark-prev-occur-window+)
               (setq embark-prev-occur-window+ nil))))
+```
