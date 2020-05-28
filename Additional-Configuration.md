@@ -84,3 +84,22 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
 ```
 
 The value of `which-key-replacement-alist` is to omit all the commands that just set the prefix argument for the next command.
+
+# Keep the occur window open and selected
+
+(add-hook 'embark-occur-mode-hook
+          (defun embark-occur-setup+ ()
+            (set-window-dedicated-p (selected-window) 'yes)))
+
+(defvar embark-prev-occur-window+ nil)
+
+(add-hook 'embark-pre-action-hook
+          (defun embark-occur-remember+ ()
+            (when (derived-mode-p 'embark-occur-mode)
+              (setq embark-prev-occur-window+ (selected-window)))))
+
+(add-hook 'embark-post-action-hook
+          (defun embark-occur-reselect+ ()
+            (when (window-live-p embark-prev-occur-window+)
+              (select-window embark-prev-occur-window+)
+              (setq embark-prev-occur-window+ nil))))
