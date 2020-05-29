@@ -1,8 +1,10 @@
 This page lists examples of additional actions that might be useful. Bind actions in the maps of `embark-keymap-alist` to make use of them within embark.
 
-## Magit status of repo containing a given file
+## File actions
 
-You can bind this action in `embark-file-map` to run `magit-status` on the git repo containing the target file:
+You can bind these in `embark-file-map`.
+
+### Magit status of repo containing a given file
 
 ```elisp
 (defun embark-magit-status ()
