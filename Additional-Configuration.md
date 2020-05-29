@@ -83,7 +83,7 @@ You can bind this action in `embark-file-map` to run `magit-status` on the git r
 
 The value of `which-key-replacement-alist` is to omit all the commands that just set the prefix argument for the next command.
 
-## Keep the occur window open and selected
+## Dedicate the occur buffer to its window and keep it selected after actions
 
 ```elisp
 (add-hook 'embark-occur-mode-hook
