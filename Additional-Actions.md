@@ -1,4 +1,4 @@
-This page lists example of additional actions that might be useful to use with embark.
+This page lists examples of additional actions that might be useful to use with embark.
 
 ## Magit status of repo containing a given file
 
