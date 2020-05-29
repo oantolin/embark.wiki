@@ -1,4 +1,4 @@
-This page lists examples of additional actions that might be useful. Bind actions in one of the maps in `embark-keymap-alist` to make use of them within embark.
+This page lists examples of additional actions that might be useful. Bind actions in the maps of `embark-keymap-alist` to make use of them within embark.
 
 ## Magit status of repo containing a given file
 
