@@ -1,3 +1,5 @@
+This page lists example of additional actions that might be useful to use with embark.
+
 ## Magit status of repo containing a given file
 
 You can bind this action in `embark-file-map` to run `magit-status` on the git repo containing the target file:
