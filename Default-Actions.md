@@ -4,6 +4,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 - `i`: insert target in previously selected buffer
 - `w`: save target in kill-ring
 - `C-g`: cancel action
+- `C-h`: pop up help buffer with available keybindings for actions
+- `C-u`, `0` ... `9`: set prefix arguments for action
 
 ## File
 - `f`: `find-file`
