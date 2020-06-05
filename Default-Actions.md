@@ -1,4 +1,4 @@
-These are the types of completion and the actions and keybindings for them that come with `embark` by default. In a few cases the action is not simply a built-in Emacs command, so we list a one-sentence description instead.
+Remember that you can use any Emacs command as an Embark action, but for convenience some commands are given easy, usually single-letter, keybindings in the Embark keymaps. This page lists the keybindings for actions that come with `embark` by default. In a few cases the action is not simply a built-in Emacs command, so we list a one-sentence description instead.
 
 ## General
 - `i`: insert target in previously selected buffer
