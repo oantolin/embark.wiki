@@ -46,3 +46,27 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 - `d`: `package-delete`
 - `r`: `package-reinstall`
 - `u`: use `browse-url` to open the package homepage
+
+## Unicode character names
+- `I`: insert named unicode character in previously selected buffer (note that `i` would insert the unicode character's *name*, this inserts the *character*)
+- `W`: save named unicode character in kill-ring (note that `w` would save the character's *name* in the kill-ring)
+
+## Active region
+
+These actions are offered if there is an active region in the current buffer.
+
+- `u`: `upcase-region`
+- `l`: `downcase-region`
+- `c`: `capitalize-region`
+- `|`: `shell-command-on-region`
+- `e`: `eval-region`
+- `f`: `fill-region-as-paragraph`
+- `r`: `rot13-region`
+- `=`: `count-words-region`
+- `s`: `whitespace-cleanup-region`
+- `o`: `org-table-convert-region`
+- `;`: `comment-or-uncomment-region`
+- `w`: `write-region`
+- `m`: `apply-macro-to-region-lines`
+- `n`: `narrow-to-region`
+- `RET`: examine the contents of the active region and offer the appropriate actions for its type (currently this detects files, symbols and buffer names).
