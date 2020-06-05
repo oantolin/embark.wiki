@@ -38,7 +38,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 - `c`: lookup command in Emacs info manual
 - `s`: lookup symbol in Elisp info manual
 - `d`: goto definition
-- `e`: `eval-expression`
+- `e`: `eval-expression` (for a variable this immediately shows the value, but for a function it wraps it in parenthesis and leaves point ready to insert arguments)
 
 ## Packages
 - `h`: `describe-package`
