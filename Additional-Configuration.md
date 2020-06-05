@@ -95,7 +95,7 @@ The value of `which-key-replacement-alist` is to omit all the commands that just
 
 ## Refresh candidate list after action
 
-Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change the candidate list, to get the completion UI to refresh use the following:
+Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change the candidate list. To get the completion UI to refresh automatically use the following:
 
 ### Icomplete
 
