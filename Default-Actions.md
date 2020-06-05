@@ -21,6 +21,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 - `+`: `make-directory`
 - `I`: insert relative path
 - `W`: save relative path
+- `x`: open file externally in default application registered with OS
 
 ## Buffer
 - `k`: `kill-buffer`
