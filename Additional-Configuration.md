@@ -100,7 +100,7 @@ Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change t
 ### Icomplete
 
 ```elisp
-(add-hook 'embark-pre-action-hook 'completion--flush-all-sorted-completions)
+(add-hook 'embark-pre-action-hook #'completion--flush-all-sorted-completions)
 ```
 
 ### Selectrum
@@ -109,5 +109,5 @@ Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change t
 (defun refresh-selectrum ()
   (setq selectrum--previous-input-string nil))
 
-(add-hook 'embark-pre-action-hook 'refresh-selectrum)
+(add-hook 'embark-pre-action-hook #'refresh-selectrum)
 ```
