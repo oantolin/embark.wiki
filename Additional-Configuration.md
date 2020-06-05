@@ -92,3 +92,22 @@ The value of `which-key-replacement-alist` is to omit all the commands that just
               (select-window embark-prev-occur-window+)
               (setq embark-prev-occur-window+ nil))))
 ```
+
+## Refresh candidate list after action
+
+Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change the candidate list, to get the completion UI to refresh use the following:
+
+### Icomplete
+
+```elisp
+(add-hook 'embark-pre-action-hook 'completion--flush-all-sorted-completions)
+```
+
+### Selectrum
+
+```elisp
+(defun refresh-selectrum ()
+  (setq selectrum--previous-input-string nil))
+
+(add-hook 'embark-pre-action-hook 'refresh-selectrum)
+```
