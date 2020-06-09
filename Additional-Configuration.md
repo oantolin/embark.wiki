@@ -30,25 +30,6 @@ For some actions you might find you almost always want to exit the minibuffer af
 
 Notice how he also makes `embark-describe-symbol` always accesible by binding it in the general map.
 
-
-## Bind commands from external packages 
-
-Don't forget you have to install them as well as `quelpa-use-package` to use `:quelpa` keyword for package installation
-
-```el
-(use-package embark
-  :after (sudo-edit vlf)
-  :bind
-  (:map
-   minibuffer-local-completion-map
-   ("M-o" . embark-act)
-   :map embark-file-map
-   ("s" . sudo-edit)
-   ("l" . vlf))
-  :quelpa
-  (embark :repo "oantolin/embark" :fetcher github))
-```
-
 ## Use which key like a key menu prompt
 
 ```elisp
@@ -56,7 +37,7 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
       (defun embark-which-key-setup ()
         (let ((which-key-show-transient-maps t)
               (which-key-replacement-alist
-               (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-u$" . nil) . ignore)
+               (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-[ugh]$" . nil) . ignore)
                      which-key-replacement-alist)))
           (setq-local which-key-show-prefix nil)
           (setq-local which-key-persistent-popup t)
@@ -70,7 +51,7 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
               (which-key--hide-popup))))
 ```
 
-The value of `which-key-replacement-alist` is to omit all the commands that just set the prefix argument for the next command.
+The value of `which-key-replacement-alist` is to omit the cancel and help commands, as well as all commands that just set the prefix argument for the next command.
 
 ## Dedicate the occur buffer to its window and keep it selected after actions
 
@@ -110,4 +91,10 @@ Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change t
   (setq selectrum--previous-input-string nil))
 
 (add-hook 'embark-pre-action-hook #'refresh-selectrum)
+```
+
+### Embark Live Occur
+
+```elisp
+(add-hook 'embark-post-action-hook #'embark-occur--update-linked)
 ```
