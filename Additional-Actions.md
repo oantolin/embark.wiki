@@ -12,3 +12,21 @@ You can bind these in `embark-file-map`.
   (interactive)
   (magit-status (locate-dominating-file (embark-target) ".git")))
 ```
+
+## Very large files and sudo edit 
+
+Don't forget you have to install them as well as `quelpa-use-package` to use `:quelpa` keyword for package installation
+
+```el
+(use-package embark
+  :after (sudo-edit vlf)
+  :bind
+  (:map
+   minibuffer-local-completion-map
+   ("M-o" . embark-act)
+   :map embark-file-map
+   ("s" . sudo-edit)
+   ("l" . vlf))
+  :quelpa
+  (embark :repo "oantolin/embark" :fetcher github))
+```
