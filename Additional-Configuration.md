@@ -98,3 +98,16 @@ Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change t
 ```elisp
 (add-hook 'embark-post-action-hook #'embark-occur--update-linked)
 ```
+
+## Automatically resizing the Embark Live Occur buffer to fit the contents
+
+This produces an effect similar to `(setq resize-mini-windows t)` for the minibuffer.
+
+```elisp
+(advice-add 'tabulated-list-revert :after
+            (defun resize-embark-live-occur-window (&rest _)
+              (when (and (eq major-mode 'embark-occur-mode)
+                         (string-match-p "Live" (buffer-name)))
+                (fit-window-to-buffer (get-buffer-window)
+                                      (floor (frame-height) 2) 1))))
+```
