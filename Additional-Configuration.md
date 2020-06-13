@@ -33,22 +33,24 @@ Notice how he also makes `embark-describe-symbol` always accesible by binding it
 ## Use which key like a key menu prompt
 
 ```elisp
-(setq embark-indicator
+(setq embark-action-indicator
       (defun embark-which-key-setup ()
-        (let ((which-key-show-transient-maps t)
+        (let ((help-char nil)
+              (which-key-show-transient-maps t)
               (which-key-replacement-alist
-               (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-[ugh]$" . nil) . ignore)
+               (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-u$" . nil) . ignore)
                      which-key-replacement-alist)))
           (setq-local which-key-show-prefix nil)
           (setq-local which-key-persistent-popup t)
-          (which-key--update))))
+          (which-key--update)))
+      embark-become-indicator embark-action-indicator)
 
 (add-hook 'embark-pre-action-hook
           (defun embark-which-key-tear-down ()
             (kill-local-variable 'which-key-persistent-popup)
             (kill-local-variable 'which-key-show-prefix)
             (unless which-key-persistent-popup
-              (which-key--hide-popup))))
+              (which-key--hide-popup-ignore-command))))
 ```
 
 The value of `which-key-replacement-alist` is to omit the cancel and help commands, as well as all commands that just set the prefix argument for the next command.
