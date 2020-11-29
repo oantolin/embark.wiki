@@ -118,7 +118,7 @@ This produces an effect similar to `(setq resize-mini-windows t)` for the minibu
 
 Ivy allows to associate commands with specific actions. The classification hooks embark provides allow you to easily 
 define actions which are useful for a wider range of contexts. But you can also define adhoc actions and actions which are specific to their 
-command by setting `embark-overriding-keymap`. You can also use this variable to setup your own mappings for commands which with custom actions by using something like this: 
+command by setting `embark-overriding-keymap`. You can also use this variable to setup your own mappings for commands with custom actions by using something like this: 
 
 ```elisp
 (defvar my-actions
