@@ -136,4 +136,8 @@ command by setting `embark-overriding-keymap`. You can also use this variable to
           (defun my-setup-actions ()
             (when-let ((map (cdr (assoc this-command my-action-map-alist))))
               (setq-local embark-overriding-keymap (symbol-value map)))))
+
+(defun example-command ()
+  (interactive)
+  (completing-read "Check: " '("this" "out")))
 ```
