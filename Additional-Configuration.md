@@ -4,26 +4,10 @@ This page lists example of additional configuration that might be useful to use 
 
 ```elisp
 (setq embark-action-indicator
-      (defun embark-which-key-setup ()
-        (let ((help-char nil)
-              (which-key-show-transient-maps t)
-              (which-key-replacement-alist
-               (cons '(("^[0-9-]\\|kp-[0-9]\\|kp-subtract\\|C-u$" . nil) . ignore)
-                     which-key-replacement-alist)))
-          (setq-local which-key-show-prefix nil)
-          (setq-local which-key-persistent-popup t)
-          (which-key--update)))
-      embark-become-indicator embark-action-indicator)
-
-(add-hook 'embark-pre-action-hook
-          (defun embark-which-key-tear-down ()
-            (kill-local-variable 'which-key-persistent-popup)
-            (kill-local-variable 'which-key-show-prefix)
-            (unless which-key-persistent-popup
-              (which-key--hide-popup-ignore-command))))
+      (lambda (map) (which-key--show-keymap "Embark" map nil nil 'no-paging)
+        #'which-key--hide-popup-ignore-command)
+      embark-become-indicator embark-action-indicator))
 ```
-
-The value of `which-key-replacement-alist` is to omit the cancel and help commands, as well as all commands that just set the prefix argument for the next command.
 
 ## Dedicate the occur buffer to its window and keep it selected after actions
 
