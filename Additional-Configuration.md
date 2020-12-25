@@ -4,7 +4,8 @@ This page lists example of additional configuration that might be useful to use 
 
 ```elisp
 (setq embark-action-indicator
-      (lambda (map) (which-key--show-keymap "Embark" map nil nil 'no-paging)
+      (lambda (map)
+        (which-key--show-keymap "Embark" map nil nil 'no-paging)
         #'which-key--hide-popup-ignore-command)
       embark-become-indicator embark-action-indicator)
 ```
