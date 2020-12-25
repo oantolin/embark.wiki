@@ -6,7 +6,7 @@ This page lists example of additional configuration that might be useful to use 
 (setq embark-action-indicator
       (lambda (map) (which-key--show-keymap "Embark" map nil nil 'no-paging)
         #'which-key--hide-popup-ignore-command)
-      embark-become-indicator embark-action-indicator))
+      embark-become-indicator embark-action-indicator)
 ```
 
 ## Dedicate the occur buffer to its window and keep it selected after actions
@@ -60,12 +60,11 @@ Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change t
 This produces an effect similar to `(setq resize-mini-windows t)` for the minibuffer.
 
 ```elisp
-(advice-add 'tabulated-list-revert :after
-            (defun resize-embark-live-occur-window (&rest _)
-              (when (and (eq major-mode 'embark-occur-mode)
-                         (string-match-p "Live" (buffer-name)))
-                (fit-window-to-buffer (get-buffer-window)
-                                      (floor (frame-height) 2) 1))))
+(add-hook 'embark-occur-post-revert-hook
+          (defun resize-embark-live-occur-window (&rest _)
+            (when (string-match-p "Live" (buffer-name))
+              (fit-window-to-buffer (get-buffer-window)
+                                    (floor (frame-height) 2) 1))))))
 ```
 
 ## Associate commands with actions
