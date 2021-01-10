@@ -47,6 +47,23 @@ This produces an effect similar to `(setq resize-mini-windows t)` for the minibu
                                     (floor (frame-height) 2) 1))))))
 ```
 
+## Showing Embark actions keys in keycast-mode
+
+Because of the way embark-act works, @tarsius's excellent [keycast](https://github.com/tarsius/keycast) package never finds out that Embark actions are commands nor what keys you pressed to run them. The following configuration fixes that:
+
+```elisp
+(defun store-action-key+cmd (cmd)
+  (setq keycast--this-command-keys (this-single-command-keys)
+        keycast--this-command cmd))
+
+(advice-add 'embark-keymap-prompter :filter-return #'store-action-key+cmd)
+
+(defun force-keycast-update (&rest _)
+  (force-mode-line-update t))
+
+(advice-add 'embark--prompt-for-action :before #'force-keycast-update)
+```
+
 ## Associate commands with actions
 
 Ivy allows to associate commands with specific actions. The classification hooks embark provides allow you to easily 
