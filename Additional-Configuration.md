@@ -10,27 +10,6 @@ This page lists example of additional configuration that might be useful to use 
       embark-become-indicator embark-action-indicator)
 ```
 
-## Dedicate the occur buffer to its window and keep it selected after actions
-
-```elisp
-(add-hook 'embark-occur-mode-hook
-          (defun embark-occur-setup+ ()
-            (set-window-dedicated-p (selected-window) 'yes)))
-
-(defvar embark-prev-occur-window+ nil)
-
-(add-hook 'embark-pre-action-hook
-          (defun embark-occur-remember+ ()
-            (when (derived-mode-p 'embark-occur-mode)
-              (setq embark-prev-occur-window+ (selected-window)))))
-
-(add-hook 'embark-post-action-hook
-          (defun embark-occur-reselect+ ()
-            (when (window-live-p embark-prev-occur-window+)
-              (select-window embark-prev-occur-window+)
-              (setq embark-prev-occur-window+ nil))))
-```
-
 ## Refresh candidate list after action
 
 Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change the candidate list. To get the completion UI to refresh automatically use the following:
@@ -53,17 +32,17 @@ Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change t
 ### Embark Live Occur
 
 ```elisp
-(add-hook 'embark-post-action-hook #'embark-occur--update-linked)
+(add-hook 'embark-post-action-hook #'embark-collect--update-linked)
 ```
 
-## Automatically resizing the Embark Live Occur buffer to fit the contents
+## Automatically resizing auto-updating Embark Collect buffers to fit their contents
 
 This produces an effect similar to `(setq resize-mini-windows t)` for the minibuffer.
 
 ```elisp
-(add-hook 'embark-occur-post-revert-hook
-          (defun resize-embark-live-occur-window (&rest _)
-            (when (string-match-p "Live" (buffer-name))
+(add-hook 'embark-collect-post-revert-hook
+          (defun resize-embark-collect-window (&rest _)
+            (when (memq embark-collect--kind '(:live :completions))
               (fit-window-to-buffer (get-buffer-window)
                                     (floor (frame-height) 2) 1))))))
 ```
