@@ -29,7 +29,7 @@ Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change t
 (add-hook 'embark-pre-action-hook #'refresh-selectrum)
 ```
 
-### Embark Live Occur
+### Embark Collect
 
 ```elisp
 (add-hook 'embark-post-action-hook #'embark-collect--update-linked)
