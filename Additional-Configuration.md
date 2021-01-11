@@ -61,7 +61,8 @@ Because of the way embark-act works, @tarsius's excellent [keycast](https://gith
 (defun force-keycast-update (&rest _)
   (force-mode-line-update t))
 
-(advice-add 'embark--prompt-for-action :before #'force-keycast-update)
+(dolist (cmd '(embark-act embark-act-noexit embark-become))
+  (advice-add cmd :before #'force-keycast-update))
 ```
 
 ## Associate commands with actions
