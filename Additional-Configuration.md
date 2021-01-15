@@ -65,6 +65,18 @@ Because of the way embark-act works, @tarsius's excellent [keycast](https://gith
   (advice-add cmd :before #'force-keycast-update))
 ```
 
+## Pause Selectrum while using embark-collect-live
+
+```elisp
+(defun pause-selectrum ()
+  (when (eq embark-collect--kind :live)
+    (with-selected-window (active-minibuffer-window)
+      (shrink-window selectrum-num-candidates-displayed)
+      (setq-local selectrum-num-candidates-displayed 0))))
+
+(add-hook 'embark-collect-mode-hook #'pause-selectrum)
+```
+
 ## Associate commands with actions
 
 Ivy allows to associate commands with specific actions. The classification hooks embark provides allow you to easily 
