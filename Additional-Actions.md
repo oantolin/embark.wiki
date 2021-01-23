@@ -47,5 +47,5 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
 
 (add-to-list 'embark-keymap-alist '(straight . embark-straight-map))
 
-(add-to-list 'marginalia-prompt-categories '(("recipe\\|package" . straight)))
+(add-to-list 'marginalia-prompt-categories '("recipe\\|package" . straight))
 ```
