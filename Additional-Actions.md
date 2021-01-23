@@ -7,10 +7,10 @@ You can bind these in `embark-file-map`.
 ### Magit status of repo containing a given file
 
 ```elisp
-(defun embark-magit-status ()
+(defun embark-magit-status (file)
   "Run `magit-status` on repo containing the embark target."
-  (interactive)
-  (magit-status (locate-dominating-file (embark-target) ".git")))
+  (interactive "GFile: ")
+  (magit-status (locate-dominating-file file ".git")))
 ```
 
 ## Very large files and sudo edit 
