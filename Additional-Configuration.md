@@ -10,7 +10,8 @@ This page lists example of additional configuration that might be useful to use 
       embark-become-indicator
       (lambda (map)
         (which-key--show-keymap "Embark" map nil nil 'no-paging)
-        #'which-key--hide-popup-ignore-command))```
+        #'which-key--hide-popup-ignore-command))
+```
 
 ## Refresh candidate list after action
 
