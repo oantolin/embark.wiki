@@ -65,16 +65,22 @@ Because of the way embark-act works, @tarsius's excellent [keycast](https://gith
   (advice-add cmd :before #'force-keycast-update))
 ```
 
-## Pause Selectrum while using embark-collect-live
+## Shrink Selectrum to a single line while using embark-collect-live
+
+When live collect is active you may want to shrink the Selectrum minibuffer
+in order to save some screen space. The `shrink-selectrum` hook ensures
+that Selectrum switches to horizontal mode, showing only a single candidate.
 
 ```elisp
-(defun pause-selectrum ()
+(defun shrink-selectrum ()
   (when (eq embark-collect--kind :live)
     (with-selected-window (active-minibuffer-window)
-      (shrink-window selectrum-num-candidates-displayed)
-      (setq-local selectrum-num-candidates-displayed 0))))
+      (setq-local selectrum-num-candidates-displayed 1)
+      (setq-local selectrum-display-style
+                  '(horizontal :before-candidates "[" :after-candidates "]"
+                               :more-candidates "" :candidates-separator "")))))
 
-(add-hook 'embark-collect-mode-hook #'pause-selectrum)
+(add-hook 'embark-collect-mode-hook #'shrink-selectrum)
 ```
 
 ## Associate commands with actions
