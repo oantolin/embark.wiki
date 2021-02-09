@@ -1,1 +1,0 @@
-See also the [[https://github.com/minad/consult/wiki][Consult Wiki]] and the [[https://github.com/raxod502/selectrum/wiki][Selectrum Wiki]].
