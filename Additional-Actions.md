@@ -67,3 +67,17 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
   (add-to-list 'marginalia-prompt-categories '("Password entry" . password-store))
   (add-to-list 'embark-keymap-alist '(password-store . embark-password-store-actions))
 ```
+
+Instead of adding a `marginalia-prompt-categories` classifier, it is also possible to overwrite the `completing-read` function of `password-store.el` directly.
+
+```elisp
+(defun password-store--completing-read ()
+  "Read a password entry in the minibuffer, with completion."
+  (completing-read
+   "Password entry: "
+   (let ((passwords (password-store-list)))
+     (lambda (string pred action)
+       (if (eq action 'metadata)
+           '(metadata (category . password-store))
+         (complete-with-action action passwords string pred))))))
+```
