@@ -49,3 +49,21 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
 
 (add-to-list 'marginalia-prompt-categories '("recipe\\|package" . straight))
 ```
+
+## Password-store actions using [password-store.el](https://git.zx2c4.com/password-store/tree/contrib/emacs/password-store.el)
+
+```elisp
+  (embark-define-keymap embark-password-store-actions
+    "Keymap for actions for password-store."
+    ("c" password-store-copy)
+    ("f" password-store-copy-field)
+    ("i" password-store-insert)
+    ("I" password-store-generate)
+    ("r" password-store-rename)
+    ("e" password-store-edit)
+    ("k" password-store-remove)
+    ("U" password-store-url))
+
+  (add-to-list 'marginalia-prompt-categories '("Password entry" . password-store))
+  (add-to-list 'embark-keymap-alist '(password-store . embark-password-store-actions))
+```
