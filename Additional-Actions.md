@@ -64,11 +64,13 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
     ("k" password-store-remove)
     ("U" password-store-url))
 
-  (add-to-list 'marginalia-prompt-categories '("Password entry" . password-store))
   (add-to-list 'embark-keymap-alist '(password-store . embark-password-store-actions))
+
+  ;; Either add a prompt classifier or overwrite password-store--completing-read
+  (add-to-list 'marginalia-prompt-categories '("Password entry" . password-store))
 ```
 
-Instead of adding a `marginalia-prompt-categories` classifier, it is also possible to overwrite the `completing-read` function of `password-store.el` directly.
+Instead of adding the `marginalia-prompt-categories` classifier, it is also possible to overwrite the `completing-read` function of `password-store.el` directly.
 
 ```elisp
 (defun password-store--completing-read ()
