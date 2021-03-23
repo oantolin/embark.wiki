@@ -44,6 +44,19 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 - `=`: `ediff-buffers`
 - `|`: shell command on buffer
 
+
+
+## Bookmarks
+- `d`: `bookmark-delete`
+- `r`: `bookmark-rename`
+- `R`: `bookmark-relocate`
+- `l`: `bookmark-locate`
+- `i`: `bookmark-insert`
+- `I`: insert bookmark at point in buffer
+- `j`: `bookmark-jump`
+- `o`: `bookmark-jump-other-window`
+- `f`: `bookmark-jump-other-frame)`
+
 ## Symbol (commands, functions & variables)
 - `RET`: goto definition
 - `h`: `describe-symbol`
