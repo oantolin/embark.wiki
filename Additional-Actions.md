@@ -83,3 +83,55 @@ Instead of adding the `marginalia-prompt-categories` classifier, it is also poss
            '(metadata (category . password-store))
          (complete-with-action action passwords string pred))))))
 ```
+
+## Actions for textual representations of keyboard macros
+
+The [GNU Hyperbole](https://www.gnu.org/software/hyperbole/) package is full of interesting ideas, one of which is to provide a convenient way to execute readable written representations of keyboard macros found in text buffers. Hyperbole's notation surrounds these in braces, so, for example `{M-< hello! C-M-f}` will go to the beginning of the buffer, insert the string "hello!" and then move forward one s-expression. We can teach Embark to recognize this notation and to offer several actions for one of these textual keyboard macros:
+
+1. Run it!, by far the most useful action.
+2. Save it on the keyboard macro ring, which means it becomes the current keyboard macro and can be executed with `C-x e` or `<f4>` in the default bindings.
+3. Name it, which prompts for a symbol and create a new command you can run with `M-x`.
+4. Bind it, which prompts for a key sequence and binds it to the keyboard macro (this has some convenient special treatment for keybindings of the form `C-x C-k [0-9A-Z]` , see `kmacro-bind-to-key` for details).
+
+Here's the code:
+
+```elisp
+(defun target-kmacro ()
+  "Target a textual kmacro in braces."
+  (save-excursion
+    (let ((beg (progn (skip-chars-backward "^{}\n") (point)))
+          (end (progn (skip-chars-forward "^{}\n") (point))))
+      (when (and (eq (char-before beg) ?{)
+                 (eq (char-after end) ?}))
+        (cons 'kmacro (buffer-substring-no-properties beg end))))))
+
+(add-to-list 'embark-target-finders 'target-kmacro)
+
+(defun run-kmacro (arg kmacro)
+  (interactive "p\nsKmacro: ")
+  (kmacro-call-macro arg t nil (kbd kmacro)))
+
+(defun save-kmacro (kmacro)
+  (interactive "sKmacro: ")
+  (kmacro-push-ring)
+  (setq last-kbd-macro (kbd kmacro)))
+
+(defun name-kmacro (kmacro name)
+  (interactive "sKmacro: \nSName: ")
+  (let ((last-kbd-macro (kbd kmacro)))
+    (kmacro-name-last-macro name)))
+
+(defun bind-kmacro (kmacro)
+  (interactive "sKmacro: \n")
+  (let ((last-kbd-macro (kbd kmacro)))
+    (kmacro-bind-to-key nil)))
+
+(embark-define-keymap kmacro-map
+  "Actions on kmacros."
+  ("RET" run-kmacro)
+  ("s" save-kmacro)
+  ("n" name-kmacro)
+  ("b" bind-kmacro))
+
+(add-to-list 'embark-keymap-alist '(kmacro . kmacro-map))
+```
