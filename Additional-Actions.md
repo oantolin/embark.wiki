@@ -101,8 +101,7 @@ Here's the code:
   (save-excursion
     (let ((beg (progn (skip-chars-backward "^{}\n") (point)))
           (end (progn (skip-chars-forward "^{}\n") (point))))
-      (when (and (eq (char-before beg) ?{)
-                 (eq (char-after end) ?}))
+      (when (and (eq (char-before beg) ?{) (eq (char-after end) ?}))
         (cons 'kmacro (buffer-substring-no-properties beg end))))))
 
 (add-to-list 'embark-target-finders 'target-kmacro)
