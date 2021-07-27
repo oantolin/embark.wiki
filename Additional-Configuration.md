@@ -22,7 +22,7 @@ TARGETS."
   (lambda (prefix)
     (if prefix
         (embark-which-key-indicator (lookup-key keymap prefix) targets)
-      (which-key--hide-popup-ignore-command))))
+      (kill-buffer which-key--buffer))))
 
 (setq embark-indicator embark-which-key-indicator)
 ```
