@@ -24,7 +24,7 @@ TARGETS."
         (embark-which-key-indicator (lookup-key keymap prefix) targets)
       (kill-buffer which-key--buffer))))
 
-(setq embark-indicator embark-which-key-indicator)
+(setq embark-indicator #'embark-which-key-indicator)
 ```
 
 ## Refresh candidate list after action
