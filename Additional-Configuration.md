@@ -2,12 +2,29 @@ This page lists example of additional configuration that might be useful to use 
 
 ## Use which key like a key menu prompt
 
+The built-in `embark-verbose-indicator` displays actions in a buffer along with their keybindings and the first line of their docstrings. Users desiring a more compact display can use which-key instead with the following configuration:
+
 ```elisp
-(setq embark-action-indicator
-      (lambda (map &optional _target)
-        (which-key--show-keymap "Embark" map nil nil 'no-paging)
-        #'which-key--hide-popup-ignore-command)
-      embark-become-indicator embark-action-indicator)
+(defun embark-which-key-indicator (keymap targets)
+  "An embark indicator that displays KEYMAP with which-key.
+The which-key help message will show the type and value of the
+current target followed by an ellipsis if there are further
+TARGETS."
+  (which-key--show-keymap
+   (if (eq (caar targets) 'embark-become)
+       "Become"
+     (format "Act on %s '%s'%s"
+             (caar targets)
+             (embark--truncate-target (cdar targets))
+             (if (cdr targets) "…" "")))
+   keymap
+   nil nil t)
+  (lambda (prefix)
+    (if prefix
+        (embark-which-key-indicator (lookup-key keymap prefix) targets)
+      (which-key--hide-popup-ignore-command))))
+
+(setq embark-indicator embark-which-key-indicator)
 ```
 
 ## Refresh candidate list after action
