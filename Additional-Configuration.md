@@ -26,31 +26,6 @@ targets."
 (setq embark-indicator #'embark-which-key-indicator)
 ```
 
-## Refresh candidate list after action
-
-Some actions, such as `delete-file`, `rename-file` or `kill-buffer` can change the candidate list. To get the completion UI to refresh automatically use the following:
-
-### Icomplete
-
-```elisp
-(add-hook 'embark-pre-action-hook #'completion--flush-all-sorted-completions)
-```
-
-### Selectrum
-
-```elisp
-(defun refresh-selectrum ()
-  (setq selectrum--previous-input-string nil))
-
-(add-hook 'embark-pre-action-hook #'refresh-selectrum)
-```
-
-### Embark Collect
-
-```elisp
-(add-hook 'embark-post-action-hook #'embark-collect--update-linked)
-```
-
 ## Automatically resizing auto-updating Embark Collect buffers to fit their contents
 
 This produces an effect similar to `(setq resize-mini-windows t)` for the minibuffer.
