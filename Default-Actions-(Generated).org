@@ -1,3 +1,5 @@
+Remember that you can use any Emacs command as an Embark action, but for convenience some commands are given easy, usually single-letter, keybindings in the Embark keymaps. This page lists the keybindings for actions that come with embark by default. In a few cases the action is not simply a built-in Emacs command, so we list a one-sentence description instead.
+
 * Bookmark
 
   =embark-bookmark-map=: Keymap for Embark bookmark actions.
@@ -482,6 +484,7 @@
   (interactive)
   (with-current-buffer (get-buffer-create "embark-actions.org")
     (erase-buffer)
+    (insert "Remember that you can use any Emacs command as an Embark action, but for convenience some commands are given easy, usually single-letter, keybindings in the Embark keymaps. This page lists the keybindings for actions that come with embark by default. In a few cases the action is not simply a built-in Emacs command, so we list a one-sentence description instead.\n\n")
     (dolist (map (seq-sort-by
                   (lambda (x) (symbol-name (if (eq (car x) t) 'general (car x))))
                   #'string<
