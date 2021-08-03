@@ -15,7 +15,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~r~ =bookmark-rename=: Change the name of OLD-NAME bookmark to NEW-NAME name.
   - ~d~ =bookmark-delete=: Delete BOOKMARK-NAME from the bookmark list.
   - ~s~ =bookmark-set=: Set a bookmark named NAME at the current location.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -38,7 +37,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~b~ =switch-to-buffer=: Display buffer BUFFER-OR-NAME in the selected window.
   - ~I~ =insert-buffer=: Insert after point the contents of BUFFER.
   - ~k~ =kill-buffer=: Kill the buffer specified by BUFFER-OR-NAME.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -57,7 +55,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
   - ~x~ =embark-execute-command=: Read a command name, then read the arguments and call the command.
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -67,8 +64,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-  - ~h~ =helpful-symbol=: Show help for SYMBOL, a variable, function or macro.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
+  - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -90,13 +86,11 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~l~ =elint-defun=: Lint the function at point.
   - ~c~ =compile-defun=: Compile and evaluate the current top-level form.
   - ~e~ =eval-defun=: Evaluate the top-level form containing point, or after point.
-  - ~x~ =+xr=: 
   - ~u~ =backward-up-list=: Move backward out of one level of parentheses.
   - ~k~ =kill-sexp=: Kill the sexp (balanced expression) following point.
   - ~r~ =raise-sexp=: Raise ARG sexps higher up the tree.
   - ~TAB~ =indent-pp-sexp=: Indent each line of the list starting just after point, or prettyprint it.
   - ~m~ =pp-macroexpand-expression=: Macroexpand EXPRESSION and pretty-print its value.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -111,8 +105,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-file-map=: Keymap for Embark file actions.
 
   - ~RET~ =find-file=: Edit file FILENAME.
-  - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
-  - ~s~ =+embark-sudo-edit=: 
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -131,7 +123,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =delete-file=: Delete file named FILENAME.  If it is a symlink, remove the symlink.
   - ~o~ =find-file-other-window=: Edit file FILENAME, in another window.
   - ~f~ =find-file=: Edit file FILENAME.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -146,7 +137,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-expression-map=: Keymap for Embark expression actions.
 
   - ~RET~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
-  - ~x~ =+xr=: 
   - ~SPC~ =mark-sexp=: Set mark ARG sexps from point.
   - ~u~ =backward-up-list=: Move backward out of one level of parentheses.
   - ~k~ =kill-sexp=: Kill the sexp (balanced expression) following point.
@@ -154,7 +144,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~TAB~ =indent-pp-sexp=: Indent each line of the list starting just after point, or prettyprint it.
   - ~m~ =pp-macroexpand-expression=: Macroexpand EXPRESSION and pretty-print its value.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -177,8 +166,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~-~ =make-face-unbold=: Make the font of FACE be non-bold, if possible.
   - ~+~ =make-face-bold=: Make the font of FACE be bold, if possible.
   - ~c~ =customize-face=: Customize FACE, which should be a face name or nil.
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -187,8 +174,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-  - ~h~ =helpful-symbol=: Show help for SYMBOL, a variable, function or macro.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
+  - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -203,8 +189,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-file-map=: Keymap for Embark file actions.
 
   - ~RET~ =find-file=: Edit file FILENAME.
-  - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
-  - ~s~ =+embark-sudo-edit=: 
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -223,7 +207,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =delete-file=: Delete file named FILENAME.  If it is a symlink, remove the symlink.
   - ~o~ =find-file-other-window=: Edit file FILENAME, in another window.
   - ~f~ =find-file=: Edit file FILENAME.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -238,10 +221,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-function-map=: Keymap for Embark function actions.
 
   - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
-  - ~T~ =untrace-function=: Untraces FUNCTION and possibly activates all remaining advice.
+  - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -251,8 +232,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-  - ~h~ =helpful-symbol=: Show help for SYMBOL, a variable, function or macro.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
+  - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -266,7 +246,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-general-map=: Keymap for Embark general actions.
 
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -281,9 +260,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-identifier-map=: Keymap for Embark identifier actions.
 
   - ~RET~ =xref-find-definitions=: Find the definition of the identifier at point.
-  - ~-~ =string-inflection-cycle=: 
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =xref-find-apropos=: Find all meaningful symbols that match PATTERN.
@@ -291,7 +267,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =xref-find-definitions=: Find the definition of the identifier at point.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =display-local-help=: Display local help in the echo area.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -310,7 +285,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
   - ~x~ =embark-execute-command=: Read a command name, then read the arguments and call the command.
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -320,8 +294,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-  - ~h~ =helpful-symbol=: Show help for SYMBOL, a variable, function or macro.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
+  - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -343,7 +316,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~I~ =embark-insert=: Insert STRING at point.
   - ~i~ =package-install=: Install the package PKG.
   - ~h~ =describe-package=: Display the full documentation of PACKAGE (a symbol).
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -361,7 +333,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~+~ =append-to-file=: Append the contents of the region to the end of file FILENAME.
   - ~W~ =write-region=: Write current region into specified file.
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
-  - ~o~ =org-table-convert-region=: Convert region to a table.
+  - ~o~ =org-table-convert-region=: 
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
@@ -377,7 +349,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~c~ =capitalize-region=: Convert the region to capitalized form.
   - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -391,8 +362,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-symbol-map=: Keymap for Embark symbol actions.
 
   - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -402,8 +371,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-  - ~h~ =helpful-symbol=: Show help for SYMBOL, a variable, function or macro.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
+  - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -420,7 +388,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~RET~ =insert-char=: Insert COUNT copies of CHARACTER.
   - ~W~ =embark-save-unicode-character=: Save unicode character CHAR to kill ring.
   - ~I~ =insert-char=: Insert COUNT copies of CHARACTER.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -437,7 +404,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~RET~ =browse-url=: Ask a WWW browser to load URL.
   - ~e~ =eww=: Fetch URL and render the page.
   - ~b~ =browse-url=: Ask a WWW browser to load URL.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
@@ -455,8 +421,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~u~ =customize-variable=: Customize SYMBOL, which must be a user option.
   - ~c~ =customize-set-variable=: Set the default for VARIABLE to VALUE, and return VALUE.
   - ~=~ =set-variable=: Set VARIABLE to VALUE.  VALUE is a Lisp object.
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -466,8 +430,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-  - ~h~ =helpful-symbol=: Show help for SYMBOL, a variable, function or macro.
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
+  - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
   - ~L~ =embark-collect-live=: Create a live-updating Embark Collect buffer.
