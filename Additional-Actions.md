@@ -31,6 +31,15 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
   (embark :repo "oantolin/embark" :fetcher github))
 ```
 
+Simpler sudo edit which doesn't cover all the edge cases:
+
+``` elisp
+(defun +embark-sudo-edit ()
+  (interactive)
+  (find-file (concat "/sudo:root@localhost:" 
+                     (expand-file-name (read-file-name "Find file as root: ")))))
+```
+
 ## Package actions using straight.el
 
 ```elisp
