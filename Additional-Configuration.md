@@ -40,7 +40,7 @@ This produces an effect similar to `(setq resize-mini-windows t)` for the minibu
 
 ## Showing Embark actions keys in keycast-mode
 
-*NOTE*: This configuration is outdated. Maybe it is not necessary anymore given recent Embark improvements. Needs rechecking!
+**NOTE**: This configuration is outdated. Maybe it is not necessary anymore given recent Embark improvements. Needs rechecking!
 
 Because of the way embark-act works, @tarsius's excellent [keycast](https://github.com/tarsius/keycast) package never finds out that Embark actions are commands nor what keys you pressed to run them. The following configuration fixes that:
 
