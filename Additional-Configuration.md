@@ -32,7 +32,7 @@ targets."
 (defun embark-vertico-indicator ()
   (let ((fr face-remapping-alist))
     (lambda (&optional keymap _targets prefix)
-      (when vertico--input
+      (when (bound-and-true-p vertico--input)
         (setq-local face-remapping-alist
                     (if keymap
                         (cons '(vertico-current . embark-target) fr)
