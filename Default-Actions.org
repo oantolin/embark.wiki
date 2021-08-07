@@ -41,7 +41,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~l~ =local-set-key=: Give KEY a local binding as COMMAND.
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
-  - ~x~ =embark-execute-command=: Read a command name, then read the arguments and call the command.
+  - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
   - ~p~ =embark-previous-symbol=: Jump to previous SYM.
   - ~n~ =embark-next-symbol=: Jump to next SYM.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
