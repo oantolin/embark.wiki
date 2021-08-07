@@ -106,44 +106,35 @@ Here's the code:
 
 ```elisp
 
-(defun embark-kmacro-target ()
-  "Target a textual kmacro in braces."
-  (save-excursion
-    (let ((beg (progn (skip-chars-backward "^{}\n") (point)))
-          (end (progn (skip-chars-forward "^{}\n") (point))))
-      (when (and (eq (char-before beg) ?{) (eq (char-after end) ?}))
-        `(kmacro ,(buffer-substring-no-properties beg end)
-                 . (,(1- beg) . ,(1+ end)))))))
+(add-to-list 'embark-target-finders 'embark-kmacro-target)
 
-(add-to-list 'embark-target-finders 'target-kmacro)
-
-(defun run-kmacro (arg kmacro)
+(defun embark-kmacro-run (arg kmacro)
   (interactive "p\nsKmacro: ")
   (kmacro-call-macro arg t nil (kbd kmacro)))
 
-(defun save-kmacro (kmacro)
+(defun embark-kmacro-save (kmacro)
   (interactive "sKmacro: ")
   (kmacro-push-ring)
   (setq last-kbd-macro (kbd kmacro)))
 
-(defun name-kmacro (kmacro name)
+(defun embark-kmacro-name (kmacro name)
   (interactive "sKmacro: \nSName: ")
   (let ((last-kbd-macro (kbd kmacro)))
     (kmacro-name-last-macro name)))
 
-(defun bind-kmacro (kmacro)
+(defun embark-kmacro-bind (kmacro)
   (interactive "sKmacro: \n")
   (let ((last-kbd-macro (kbd kmacro)))
     (kmacro-bind-to-key nil)))
 
-(embark-define-keymap kmacro-map
+(embark-define-keymap embark-kmacro-map
   "Actions on kmacros."
-  ("RET" run-kmacro)
-  ("s" save-kmacro)
-  ("n" name-kmacro)
-  ("b" bind-kmacro))
+  ("RET" embark-kmacro-run)
+  ("s" embark-kmacro-save)
+  ("n" embark-kmacro-name)
+  ("b" embark-kmacro-bind))
 
-(add-to-list 'embark-keymap-alist '(kmacro . kmacro-map))
+(add-to-list 'embark-keymap-alist '(kmacro . embark-kmacro-map))
 ```
 
 ## Use Embark like a leader-key
