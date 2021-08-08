@@ -105,6 +105,14 @@ The [GNU Hyperbole](https://www.gnu.org/software/hyperbole/) package is full of 
 Here's the code:
 
 ```elisp
+(defun embark-kmacro-target ()
+  "Target a textual kmacro in braces."
+  (save-excursion
+    (let ((beg (progn (skip-chars-backward "^{}\n") (point)))
+          (end (progn (skip-chars-forward "^{}\n") (point))))
+      (when (and (eq (char-before beg) ?{) (eq (char-after end) ?}))
+        `(kmacro ,(buffer-substring-no-properties beg end)
+                 . (,(1- beg) . ,(1+ end)))))))
 
 (add-to-list 'embark-target-finders 'embark-kmacro-target)
 
