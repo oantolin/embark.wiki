@@ -41,6 +41,15 @@ targets."
 (add-to-list 'embark-indicators #'embark-vertico-indicator)
 ```
 
+## Pulse after jump from consult-line/grep collect snapshot
+
+```elisp
+(defun embark-pulse (&rest _)
+  (pulse-momentary-highlight-one-line (point)))
+(advice-add #'embark-consult-goto-grep :after #'embark-pulse)
+(advice-add #'embark-consult-goto-location :after #'embark-pulse)
+```
+
 ## Automatically resizing auto-updating Embark Collect buffers to fit their contents
 
 This produces an effect similar to `(setq resize-mini-windows t)` for the minibuffer.
