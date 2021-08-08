@@ -160,6 +160,8 @@ Replace `vertico-map` above with your completion system of choice's active minib
 
 ## Show the current Embark target types in the modeline
 
+WARNING: This is a little outdated and needs updating for the new `embark--targets` return format.
+
 Similar to which-function-mode.
 
 ``` elisp
