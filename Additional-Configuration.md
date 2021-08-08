@@ -76,7 +76,7 @@ Because of the way embark-act works, @tarsius's excellent [keycast](https://gith
 (defun force-keycast-update (&rest _)
   (force-mode-line-update t))
 
-(dolist (cmd '(embark-act embark-act-noexit embark-become))
+(dolist (cmd '(embark-act embark-become))
   (advice-add cmd :before #'force-keycast-update))
 ```
 
