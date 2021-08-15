@@ -42,8 +42,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
   - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
-  - ~p~ =embark-previous-symbol=: Jump to previous SYM.
-  - ~n~ =embark-next-symbol=: Jump to next SYM.
+  - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
+  - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
@@ -121,8 +121,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~-~ =make-face-unbold=: Make the font of FACE be non-bold, if possible.
   - ~+~ =make-face-bold=: Make the font of FACE be bold, if possible.
   - ~c~ =customize-face=: Customize FACE, which should be a face name or nil.
-  - ~p~ =embark-previous-symbol=: Jump to previous SYM.
-  - ~n~ =embark-next-symbol=: Jump to next SYM.
+  - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
+  - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
@@ -162,8 +162,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
   - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
-  - ~p~ =embark-previous-symbol=: Jump to previous SYM.
-  - ~n~ =embark-next-symbol=: Jump to next SYM.
+  - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
+  - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
@@ -191,8 +191,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-identifier-map=: Keymap for Embark identifier actions.
 
   - ~RET~ =xref-find-definitions=: Find the definition of the identifier at point.
-  - ~p~ =embark-previous-symbol=: Jump to previous SYM.
-  - ~n~ =embark-next-symbol=: Jump to next SYM.
+  - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
+  - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =xref-find-apropos=: Find all meaningful symbols that match PATTERN.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
   - ~d~ =xref-find-definitions=: Find the definition of the identifier at point.
@@ -207,9 +207,9 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~l~ =local-set-key=: Give KEY a local binding as COMMAND.
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
-  - ~x~ =embark-execute-command=: Read a command name, then read the arguments and call the command.
-  - ~p~ =embark-previous-symbol=: Jump to previous SYM.
-  - ~n~ =embark-next-symbol=: Jump to next SYM.
+  - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
+  - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
+  - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
@@ -241,7 +241,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~+~ =append-to-file=: Append the contents of the region to the end of file FILENAME.
   - ~W~ =write-region=: Write current region into specified file.
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
-  - ~o~ =org-table-convert-region=: Convert region to a table.
+  - ~o~ =org-table-convert-region=: 
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
@@ -263,8 +263,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-symbol-map=: Keymap for Embark symbol actions.
 
   - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
-  - ~p~ =embark-previous-symbol=: Jump to previous SYM.
-  - ~n~ =embark-next-symbol=: Jump to next SYM.
+  - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
+  - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
@@ -298,8 +298,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~u~ =customize-variable=: Customize SYMBOL, which must be a user option.
   - ~c~ =customize-set-variable=: Set the default for VARIABLE to VALUE, and return VALUE.
   - ~=~ =set-variable=: Set VARIABLE to VALUE.  VALUE is a Lisp object.
-  - ~p~ =embark-previous-symbol=: Jump to previous SYM.
-  - ~n~ =embark-next-symbol=: Jump to next SYM.
+  - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
+  - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
@@ -308,4 +308,3 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
-
