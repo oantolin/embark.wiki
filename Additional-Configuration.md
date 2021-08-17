@@ -23,7 +23,10 @@ targets."
        (if prefix (lookup-key keymap prefix) keymap)
        nil nil t))))
 
-(setq embark-indicator #'embark-which-key-indicator)
+(setq embark-indicators
+  '(embark-which-key-indicator
+    embark-highlight-indicator
+    embark-isearch-highlight-indicator))
 ```
 
 ## Colorize the current Vertico candidate differently when acting
