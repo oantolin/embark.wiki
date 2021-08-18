@@ -159,8 +159,6 @@ Replace `vertico-map` above with your completion system of choice's active minib
 
 ## Show the current Embark target types in the modeline
 
-WARNING: This is a little outdated and needs updating for the new `embark--targets` return format.
-
 Similar to which-function-mode.
 
 ``` elisp
@@ -171,8 +169,8 @@ Similar to which-function-mode.
   (setq embark--target-mode-string
         (if-let (targets (embark--targets))
             (format "[%s%s] "
-                    (propertize (symbol-name (caaar targets)) 'face 'bold)
-                    (mapconcat (lambda (x) (format ", %s" (caar x)))
+                    (propertize (symbol-name (plist-get (car targets) :type)) 'face 'bold)
+                    (mapconcat (lambda (x) (format ", %s" (plist-get x :type)))
                                (cdr targets)
                                ""))
           "")))
