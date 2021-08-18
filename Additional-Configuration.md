@@ -95,29 +95,34 @@ that Selectrum switches to horizontal mode, showing only a single candidate.
 ## Associate commands with actions
 
 Ivy allows to associate commands with specific actions. The classification hooks embark provides allow you to easily 
-define actions which are useful for a wider range of contexts. But you can also define adhoc actions and actions which are specific to their 
-command by setting `embark-overriding-keymap`. You can also use this variable to setup your own mappings for commands with custom actions by using something like this: 
+define actions which are useful for a wider range of contexts. But you can also define ad hoc actions and actions which are specific to their 
+command by temporarily setting `embark-keymap-alist`. You can also use this variable to setup your own mappings for commands with custom actions by using something like this: 
+
+```elisp
+(defvar my-action-map-alist nil)
+
+(add-hook 'minibuffer-setup-hook
+          (defun my-setup-actions ()
+            (when-let ((map (cdr (assoc this-command my-action-map-alist))))
+              (setq-local embark-keymap-alist `((t . ,map))))))
+```
+
+Now you can associate specific commands to specific keymaps in `my-action-map-alist`. For example:
 
 ```elisp
 (defvar my-actions
   (let ((map (make-sparse-keymap)))
     (define-key map "d"
-      (defun example-action ()
-        (interactive)
-        (message "Do something with %s" (embark-target))))
+      (defun example-action (target)
+        (interactive "sTarget: ")
+        (message "Do something with %s" target)))
     map))
-
-(defvar my-action-map-alist
-  '((example-command . my-actions)))
-
-(add-hook 'minibuffer-setup-hook
-          (defun my-setup-actions ()
-            (when-let ((map (cdr (assoc this-command my-action-map-alist))))
-              (setq-local embark-overriding-keymap (symbol-value map)))))
 
 (defun example-command ()
   (interactive)
   (completing-read "Check: " '("this" "out")))
+
+(add-to-list 'my-action-map-alist '(example-command . my-actions))
 ```
 
 ## Switch between candidates and actions like in Helm
