@@ -282,6 +282,18 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
 
+* Region sorting
+
+  =embark-sort-map=: Keymap for Embark actions that sort the region
+
+  - ~n~ =sort-numeric-fields=: Sort lines in region numerically by the ARGth field of each line.
+  - ~r~ =sort-regexp-fields=: Sort the text in the region lexicographically.
+  - ~p~ =sort-paragraphs=: Sort paragraphs in region alphabetically; argument means descending order.
+  - ~c~ =sort-columns=: Sort lines in region alphabetically by a certain range of columns.
+  - ~f~ =sort-fields=: Sort lines in region lexicographically by the ARGth field of each line.
+  - ~P~ =sort-pages=: Sort pages in region alphabetically; argument means descending order.
+  - ~l~ =sort-lines=: Sort lines in region alphabetically; REVERSE non-nil means descending order.
+
 * Sentence
 
   =embark-sentence-map=: Keymap for Embark actions for dealing with sentences.
@@ -296,18 +308,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
   - ~f~ =fill-region=: Fill each of the paragraphs in the region.
   - ~$~ =ispell-region=: Interactively check a region for spelling errors.
-
-* Sortables
-
-  =embark-sort-map=: Keymap for Embark actions that sort the region
-
-  - ~n~ =sort-numeric-fields=: Sort lines in region numerically by the ARGth field of each line.
-  - ~r~ =sort-regexp-fields=: Sort the text in the region lexicographically.
-  - ~p~ =sort-paragraphs=: Sort paragraphs in region alphabetically; argument means descending order.
-  - ~c~ =sort-columns=: Sort lines in region alphabetically by a certain range of columns.
-  - ~f~ =sort-fields=: Sort lines in region lexicographically by the ARGth field of each line.
-  - ~P~ =sort-pages=: Sort pages in region alphabetically; argument means descending order.
-  - ~l~ =sort-lines=: Sort lines in region alphabetically; REVERSE non-nil means descending order.
 
 * Symbol
 
