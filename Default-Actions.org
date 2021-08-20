@@ -270,6 +270,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
   - ~r~ =rot13-region=: ROT13 encrypt the region between START and END in current buffer.
+  - ~$~ =ispell-region=: Interactively check a region for spelling errors.
   - ~p~ =fill-region-as-paragraph=: Fill the region as one paragraph.
   - ~f~ =fill-region=: Fill each of the paragraphs in the region.
   - ~TAB~ =indent-region=: Indent each nonblank line in the region.
