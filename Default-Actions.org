@@ -37,7 +37,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-command-map=: Keymap for Embark command actions.
 
-  - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~l~ =local-set-key=: Give KEY a local binding as COMMAND.
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
@@ -48,7 +48,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
-  - ~d~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
@@ -58,13 +58,14 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-defun-map=: Keymap for Embark defun actions.
 
   - ~RET~ =eval-defun=: Evaluate the top-level form containing point, or after point.
-  - ~n~ =narrow-to-defun=: Make text outside current defun invisible.
+  - ~N~ =narrow-to-defun=: Make text outside current defun invisible.
   - ~o~ =checkdoc-defun=: Examine the doc string of the function or variable under point.
   - ~D~ =edebug-defun=: Evaluate the top level form point is in, stepping through with Edebug.
   - ~l~ =elint-defun=: Lint the function at point.
   - ~c~ =compile-defun=: Compile and evaluate the current top-level form.
   - ~e~ =eval-defun=: Evaluate the top-level form containing point, or after point.
   - ~p~ =backward-list=: Move backward across one balanced group of parentheses.
+  - ~n~ =forward-list=: Move forward across one balanced group of parentheses.
   - ~u~ =backward-up-list=: Move backward out of one level of parentheses.
   - ~k~ =kill-region=: Kill ("cut") text between point and mark.
   - ~t~ =transpose-sexps=: Like C-t (‘transpose-chars’), but applies to sexps.
@@ -115,7 +116,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-face-map=: Keymap for Embark face actions.
 
-  - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~b~ =set-face-background=: Change the background color of face FACE to COLOR (a string).
   - ~f~ =set-face-foreground=: Change the foreground color of face FACE to COLOR (a string).
   - ~!~ =invert-face=: Swap the foreground and background colors of FACE.
@@ -129,7 +130,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
-  - ~d~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
@@ -162,7 +163,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-function-map=: Keymap for Embark function actions.
 
-  - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
@@ -171,7 +172,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
-  - ~d~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
@@ -197,6 +198,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~RET~ =xref-find-definitions=: Find the definition of the identifier at point.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
+  - ~s~ =info-lookup-symbol=: Display the definition of SYMBOL, as found in the relevant manual.
   - ~a~ =xref-find-apropos=: Find all meaningful symbols that match PATTERN.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
   - ~d~ =xref-find-definitions=: Find the definition of the identifier at point.
@@ -207,7 +209,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-command-map=: Keymap for Embark command actions.
 
-  - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~l~ =local-set-key=: Give KEY a local binding as COMMAND.
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
@@ -218,7 +220,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
-  - ~d~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
@@ -255,12 +257,15 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-region-map=: Keymap for Embark actions on the active region.
 
+  - ~S~ =embark-sort-map=: Keymap for Embark actions that sort the region
+  - ~R~ =reverse-region=: Reverse the order of lines in a region.
+  - ~*~ =calc-grab-region=: Parse the region as a vector of numbers and push it on the Calculator stack.
   - ~n~ =narrow-to-region=: Restrict editing in this buffer to the current region.
   - ~m~ =apply-macro-to-region-lines=: Apply last keyboard macro to all lines in the region.
   - ~+~ =append-to-file=: Append the contents of the region to the end of file FILENAME.
   - ~W~ =write-region=: Write current region into specified file.
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
-  - ~o~ =org-table-convert-region=: 
+  - ~o~ =org-table-convert-region=: Convert region to a table.
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
@@ -292,18 +297,30 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~f~ =fill-region=: Fill each of the paragraphs in the region.
   - ~$~ =ispell-region=: Interactively check a region for spelling errors.
 
+* Sortables
+
+  =embark-sort-map=: Keymap for Embark actions that sort the region
+
+  - ~n~ =sort-numeric-fields=: Sort lines in region numerically by the ARGth field of each line.
+  - ~r~ =sort-regexp-fields=: Sort the text in the region lexicographically.
+  - ~p~ =sort-paragraphs=: Sort paragraphs in region alphabetically; argument means descending order.
+  - ~c~ =sort-columns=: Sort lines in region alphabetically by a certain range of columns.
+  - ~f~ =sort-fields=: Sort lines in region lexicographically by the ARGth field of each line.
+  - ~P~ =sort-pages=: Sort pages in region alphabetically; argument means descending order.
+  - ~l~ =sort-lines=: Sort lines in region alphabetically; REVERSE non-nil means descending order.
+
 * Symbol
 
   =embark-symbol-map=: Keymap for Embark symbol actions.
 
-  - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
-  - ~d~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
@@ -328,7 +345,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-variable-map=: Keymap for Embark variable actions.
 
-  - ~RET~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~u~ =customize-variable=: Customize SYMBOL, which must be a user option.
   - ~c~ =customize-set-variable=: Set the default for VARIABLE to VALUE, and return VALUE.
   - ~=~ =set-variable=: Set VARIABLE to VALUE.  VALUE is a Lisp object.
@@ -338,7 +355,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
-  - ~d~ =embark-find-definition=: Find definition of SYMBOL.
+  - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
