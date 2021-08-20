@@ -265,7 +265,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~+~ =append-to-file=: Append the contents of the region to the end of file FILENAME.
   - ~W~ =write-region=: Write current region into specified file.
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
-  - ~o~ =org-table-convert-region=: Convert region to a table.
+  - ~o~ =org-table-convert-region=: 
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
@@ -283,7 +283,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
 
-* Region sorting
+* Region-Sorting
 
   =embark-sort-map=: Keymap for Embark actions that sort the region
 
