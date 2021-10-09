@@ -4,6 +4,22 @@ This page lists examples of additional actions that might be useful. Bind action
 
 You can bind these in `embark-file-map`.
 
+### Attaching file to an email message
+
+```elisp
+(autoload 'gnus-dired-attach "gnus-dired")
+
+(defun embark-attach-file (file)
+  "Attach FILE to an  email message.
+The message to which FILE is attached is chosen as for `gnus-dired-attach`,
+that is: if no message buffers are found a new email is started; if some
+message buffer exist you are asked whether you want to start a new email
+anyway, if you say no and there is only one message buffer the attachements
+are place there, otherwise you are prompted for a message buffer."
+  (interactive "fAttach: ")
+  (gnus-dired-attach (list file)))
+```
+
 ### Magit status of repo containing a given file
 
 ```elisp
