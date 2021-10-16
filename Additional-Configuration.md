@@ -57,7 +57,7 @@ This produces an effect similar to `(setq resize-mini-windows t)` for the minibu
           (defun resize-embark-collect-window (&rest _)
             (when (memq embark-collect--kind '(:live :completions))
               (fit-window-to-buffer (get-buffer-window)
-                                    (floor (frame-height) 2) 1))))))
+                                    (floor (frame-height) 2) 1))))
 ```
 
 ## Showing Embark actions keys in keycast-mode
