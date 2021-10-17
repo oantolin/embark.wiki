@@ -32,16 +32,16 @@ targets."
     embark-highlight-indicator
     embark-isearch-highlight-indicator))
 
-  (defun embark-hide-which-key-indicator (fn &rest args)
-    "Hide the which-key indicator immediately when using the completing-read prompter."
-    (when-let ((win (get-buffer-window which-key--buffer
-                                       'visible)))
-      (quit-window 'kill-buffer win)
-      (let ((embark-indicators (delq #'embark-which-key-indicator embark-indicators)))
-        (apply fn args))))
+(defun embark-hide-which-key-indicator (fn &rest args)
+  "Hide the which-key indicator immediately when using the completing-read prompter."
+  (when-let ((win (get-buffer-window which-key--buffer
+                                     'visible)))
+    (quit-window 'kill-buffer win)
+    (let ((embark-indicators (delq #'embark-which-key-indicator embark-indicators)))
+      (apply fn args))))
 
-  (advice-add #'embark-completing-read-prompter
-              :around #'embark-hide-which-key-indicator)
+(advice-add #'embark-completing-read-prompter
+            :around #'embark-hide-which-key-indicator)
 ```
 
 ## Colorize the current Vertico candidate differently when acting
