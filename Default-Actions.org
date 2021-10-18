@@ -10,8 +10,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~f~ =bookmark-jump-other-frame=: Jump to BOOKMARK in another frame.  See ‘bookmark-jump’ for more.
   - ~o~ =bookmark-jump-other-window=: Jump to BOOKMARK in another window.  See ‘bookmark-jump’ for more.
   - ~j~ =bookmark-jump=: Jump to bookmark BOOKMARK (a point in some file).
-  - ~I~ =embark-insert=: Insert STRING at point.
-  - ~i~ =bookmark-insert=: Insert the text of the file pointed to by bookmark BOOKMARK-NAME.
+  - ~<~ =bookmark-insert=: Insert the text of the file pointed to by bookmark BOOKMARK-NAME.
   - ~l~ =bookmark-locate=: Insert the name of the file associated with BOOKMARK-NAME.
   - ~R~ =bookmark-relocate=: Relocate BOOKMARK-NAME to another file, reading file name with minibuffer.
   - ~r~ =bookmark-rename=: Change the name of OLD-NAME bookmark to NEW-NAME name.
@@ -23,6 +22,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-buffer-map=: Keymap for Embark buffer actions.
 
   - ~RET~ =switch-to-buffer=: Display buffer BUFFER-OR-NAME in the selected window.
+  - ~<~ =insert-buffer=: Insert after point the contents of BUFFER.
   - ~|~ =embark-shell-command-on-buffer=: Run shell COMMAND on contents of BUFFER.
   - ~=~ =ediff-buffers=: Run Ediff on a pair of buffers, BUFFER-A and BUFFER-B.
   - ~r~ =embark-rename-buffer=: Rename BUFFER to NEWNAME, optionally making it UNIQUE.
@@ -30,7 +30,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~z~ =embark-bury-buffer=: Bury buffer BUF.
   - ~o~ =switch-to-buffer-other-window=: Select the buffer specified by BUFFER-OR-NAME in another window.
   - ~b~ =switch-to-buffer=: Display buffer BUFFER-OR-NAME in the selected window.
-  - ~I~ =insert-buffer=: Insert after point the contents of BUFFER.
   - ~k~ =kill-buffer=: Kill the buffer specified by BUFFER-OR-NAME.
 
 * Command
@@ -42,6 +41,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
   - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
+  - ~T~ =untrace-function=: 
+  - ~t~ =trace-function=: Trace calls to function FUNCTION.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -57,13 +58,13 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-defun-map=: Keymap for Embark defun actions.
 
-  - ~RET~ =eval-defun=: Evaluate the top-level form containing point, or after point.
+  - ~RET~ =embark-pp-eval-defun=: Run ‘eval-defun’ and pretty print the result.
   - ~N~ =narrow-to-defun=: Make text outside current defun invisible.
   - ~o~ =checkdoc-defun=: Examine the doc string of the function or variable under point.
   - ~D~ =edebug-defun=: Evaluate the top level form point is in, stepping through with Edebug.
   - ~l~ =elint-defun=: Lint the function at point.
   - ~c~ =compile-defun=: Compile and evaluate the current top-level form.
-  - ~e~ =eval-defun=: Evaluate the top-level form containing point, or after point.
+  - ~e~ =embark-pp-eval-defun=: Run ‘eval-defun’ and pretty print the result.
   - ~p~ =backward-list=: Move backward across one balanced group of parentheses.
   - ~n~ =forward-list=: Move forward across one balanced group of parentheses.
   - ~u~ =backward-up-list=: Move backward out of one level of parentheses.
@@ -72,6 +73,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~r~ =raise-sexp=: Raise ARG sexps higher up the tree.
   - ~TAB~ =indent-region=: Indent each nonblank line in the region.
   - ~m~ =pp-macroexpand-expression=: Macroexpand EXPRESSION and pretty-print its value.
+  - ~<~ =embark-eval-replace=: Evaluate region and replace with evaluated result.
 
 * Environment-Variables
 
@@ -83,10 +85,12 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~l~ =load-file=: Load the Lisp file named FILE.
   - ~W~ =embark-save-relative-path=: Save the relative path to FILE in the kill ring.
   - ~I~ =embark-insert-relative-path=: Insert relative path to FILE.
+  - ~-~ =embark-recentf-remove=: Remove FILE from the list of recent files.
   - ~+~ =make-directory=: Create the directory DIR and optionally any nonexistent parent dirs.
   - ~e~ =embark-eshell=: Run eshell in directory of FILE.
   - ~=~ =ediff-files=: Run Ediff on a pair of files, FILE-A and FILE-B.
   - ~m~ =chmod=: Set mode bits of file named FILENAME to MODE (an integer).
+  - ~<~ =insert-file=: Insert contents of file FILENAME into buffer after point.
   - ~&~ =async-shell-command=: Execute string COMMAND asynchronously in background.
   - ~!~ =shell-command=: Execute string COMMAND in inferior shell; display output, if any.
   - ~j~ =embark-dired-jump=: Open dired buffer in directory containg FILE and move to its line.
@@ -110,6 +114,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~r~ =raise-sexp=: Raise ARG sexps higher up the tree.
   - ~TAB~ =indent-region=: Indent each nonblank line in the region.
   - ~m~ =pp-macroexpand-expression=: Macroexpand EXPRESSION and pretty-print its value.
+  - ~<~ =embark-eval-replace=: Evaluate region and replace with evaluated result.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
 
 * Face
@@ -145,10 +150,12 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~l~ =load-file=: Load the Lisp file named FILE.
   - ~W~ =embark-save-relative-path=: Save the relative path to FILE in the kill ring.
   - ~I~ =embark-insert-relative-path=: Insert relative path to FILE.
+  - ~-~ =embark-recentf-remove=: Remove FILE from the list of recent files.
   - ~+~ =make-directory=: Create the directory DIR and optionally any nonexistent parent dirs.
   - ~e~ =embark-eshell=: Run eshell in directory of FILE.
   - ~=~ =ediff-files=: Run Ediff on a pair of files, FILE-A and FILE-B.
   - ~m~ =chmod=: Set mode bits of file named FILENAME to MODE (an integer).
+  - ~<~ =insert-file=: Insert contents of file FILENAME into buffer after point.
   - ~&~ =async-shell-command=: Execute string COMMAND asynchronously in background.
   - ~!~ =shell-command=: Execute string COMMAND in inferior shell; display output, if any.
   - ~j~ =embark-dired-jump=: Open dired buffer in directory containg FILE and move to its line.
@@ -181,6 +188,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-general-map=: Keymap for Embark general actions.
 
+  - ~DEL~ =delete-region=: Delete the text between START and END.
   - ~SPC~ =mark=: Return this buffer’s mark value as integer, or nil if never set.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~B~ =embark-become=: Make current command become a different command.
@@ -189,6 +197,17 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~E~ =embark-export=: Create a type-specific buffer to manage current candidates.
   - ~w~ =kill-new=: Make STRING the latest kill in the kill ring.
   - ~i~ =embark-insert=: Insert STRING at point.
+  - ~9~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~8~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~7~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~6~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~5~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~4~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~3~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~2~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~1~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~0~ =digit-argument=: Part of the numeric argument for the next command.
+  - ~-~ =negative-argument=: Begin a negative numeric argument for the next command.
   - ~C-h~ =embark-keymap-help=: Prompt for an action to perform or command to become and run it.
 
 * Identifier
@@ -205,6 +224,17 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
   - ~h~ =display-local-help=: Display local help in the echo area.
 
+* Library
+
+  =embark-library-map=: Keymap for operations on Emacs Lisp libraries.
+
+  - ~RET~ =find-library=: Find the Emacs Lisp source of LIBRARY.
+  - ~L~ =locate-library=: Show the precise file name of Emacs library LIBRARY.
+  - ~a~ =apropos-library=: List the variables and functions defined by library FILE.
+  - ~h~ =finder-commentary=: Display FILE’s commentary section.
+  - ~f~ =find-library=: Find the Emacs Lisp source of LIBRARY.
+  - ~l~ =load-library=: Load the Emacs Lisp library named LIBRARY.
+
 * Minor-Mode
 
   =embark-command-map=: Keymap for Embark command actions.
@@ -214,6 +244,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~g~ =global-set-key=: Give KEY a global binding as COMMAND.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
   - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
+  - ~T~ =untrace-function=: 
+  - ~t~ =trace-function=: Trace calls to function FUNCTION.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -231,6 +263,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   - ~g~ =package-refresh-contents=: Download descriptions of all configured ELPA packages.
   - ~a~ =package-autoremove=: Remove packages that are no longer needed.
+  - ~W~ =embark-save-package-url=: Save URL of homepage for package PKG on the ‘kill-ring’.
   - ~u~ =embark-browse-package-url=: Open homepage for package PKG with ‘browse-url’.
   - ~r~ =package-reinstall=: Reinstall package PKG.
   - ~d~ =package-delete=: 
@@ -259,13 +292,15 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   - ~S~ =embark-sort-map=: Keymap for Embark actions that sort the region
   - ~R~ =reverse-region=: Reverse the order of lines in a region.
+  - ~_~ =calc-grab-sum-across=: 
+  - ~:~ =calc-grab-sum-down=: 
   - ~*~ =calc-grab-region=: Parse the region as a vector of numbers and push it on the Calculator stack.
   - ~n~ =narrow-to-region=: Restrict editing in this buffer to the current region.
   - ~m~ =apply-macro-to-region-lines=: Apply last keyboard macro to all lines in the region.
   - ~+~ =append-to-file=: Append the contents of the region to the end of file FILENAME.
   - ~W~ =write-region=: Write current region into specified file.
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
-  - ~o~ =org-table-convert-region=: Convert region to a table.
+  - ~o~ =org-table-convert-region=: 
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
@@ -282,18 +317,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~c~ =capitalize-region=: Convert the region to capitalized form.
   - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
-
-* Region-Sorting
-
-  =embark-sort-map=: Keymap for Embark actions that sort the region
-
-  - ~n~ =sort-numeric-fields=: Sort lines in region numerically by the ARGth field of each line.
-  - ~r~ =sort-regexp-fields=: Sort the text in the region lexicographically.
-  - ~p~ =sort-paragraphs=: Sort paragraphs in region alphabetically; argument means descending order.
-  - ~c~ =sort-columns=: Sort lines in region alphabetically by a certain range of columns.
-  - ~f~ =sort-fields=: Sort lines in region lexicographically by the ARGth field of each line.
-  - ~P~ =sort-pages=: Sort pages in region alphabetically; argument means descending order.
-  - ~l~ =sort-lines=: Sort lines in region alphabetically; REVERSE non-nil means descending order.
 
 * Sentence
 
@@ -347,6 +370,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-variable-map=: Keymap for Embark variable actions.
 
   - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
+  - ~<~ =embark-insert-variable-value=: Insert value of VAR.
+  - ~v~ =embark-save-variable-value=: Save value of VAR in the ‘kill-ring’.
   - ~u~ =customize-variable=: Customize SYMBOL, which must be a user option.
   - ~c~ =customize-set-variable=: Set the default for VARIABLE to VALUE, and return VALUE.
   - ~=~ =set-variable=: Set VARIABLE to VALUE.  VALUE is a Lisp object.
