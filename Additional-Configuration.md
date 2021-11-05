@@ -1,6 +1,6 @@
 This page lists example of additional configuration that might be useful to use with `embark`.
 
-## Use which key like a key menu prompt
+## Use which-key like a key menu prompt
 
 The built-in `embark-verbose-indicator` displays actions in a buffer along with their keybindings and the first line of their docstrings. Users desiring a more compact display can use which-key instead with the following configuration:
 
