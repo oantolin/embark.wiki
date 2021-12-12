@@ -44,21 +44,6 @@ targets."
             :around #'embark-hide-which-key-indicator)
 ```
 
-## Colorize the current Vertico candidate differently when acting
-
-```elisp
-(defun embark-vertico-indicator ()
-  (let ((fr face-remapping-alist))
-    (lambda (&optional keymap _targets prefix)
-      (when (bound-and-true-p vertico--input)
-        (setq-local face-remapping-alist
-                    (if keymap
-                        (cons '(vertico-current . embark-target) fr)
-                      fr))))))
-
-(add-to-list 'embark-indicators #'embark-vertico-indicator)
-```
-
 ## Automatically resizing auto-updating Embark Collect buffers to fit their contents
 
 This produces an effect similar to `(setq resize-mini-windows t)` for the minibuffer.
