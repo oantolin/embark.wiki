@@ -7,6 +7,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-bookmark-map=: Keymap for Embark bookmark actions.
 
   - ~RET~ =bookmark-jump=: Jump to bookmark BOOKMARK (a point in some file).
+  - ~e~ =bookmark-edit-annotation=: Pop up a buffer for editing bookmark BOOKMARK-NAME-OR-RECORD’s annotation.
+  - ~a~ =bookmark-show-annotation=: Display the annotation for BOOKMARK-NAME-OR-RECORD in a buffer.
   - ~f~ =bookmark-jump-other-frame=: Jump to BOOKMARK in another frame.  See ‘bookmark-jump’ for more.
   - ~o~ =bookmark-jump-other-window=: Jump to BOOKMARK in another window.  See ‘bookmark-jump’ for more.
   - ~j~ =bookmark-jump=: Jump to bookmark BOOKMARK (a point in some file).
@@ -52,6 +54,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
+  - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
@@ -141,12 +145,14 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~-~ =make-face-unbold=: Make the font of FACE be non-bold, if possible.
   - ~+~ =make-face-bold=: Make the font of FACE be bold, if possible.
   - ~c~ =customize-face=: Customize FACE, which should be a face name or nil.
+  - ~h~ =describe-face=: Display the properties of face FACE on FRAME.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
-  - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
+  - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
@@ -195,6 +201,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
+  - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
@@ -231,26 +239,28 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-heading-map=: Keymap for Embark heading actions.
 
-  - ~RET~ =outline-show-subtree=: 
-  - ~<~ =outline-promote=: 
-  - ~>~ =outline-demote=: 
-  - ~d~ =outline-hide-subtree=: 
-  - ~s~ =outline-show-subtree=: 
-  - ~u~ =outline-up-heading=: 
-  - ~v~ =outline-move-subtree-down=: 
-  - ~^~ =outline-move-subtree-up=: 
-  - ~b~ =outline-backward-same-level=: 
-  - ~f~ =outline-forward-same-level=: 
-  - ~p~ =outline-previous-visible-heading=: 
-  - ~n~ =outline-next-visible-heading=: 
-  - ~SPC~ =outline-mark-subtree=: 
-  - ~TAB~ =outline-cycle=: 
+  - ~RET~ =outline-show-subtree=: Show everything after this heading at deeper levels.
+  - ~<~ =outline-promote=: Promote headings higher up the tree.
+  - ~>~ =outline-demote=: Demote headings lower down the tree.
+  - ~d~ =outline-hide-subtree=: Hide everything after this heading at deeper levels.
+  - ~s~ =outline-show-subtree=: Show everything after this heading at deeper levels.
+  - ~u~ =outline-up-heading=: Move to the visible heading line of which the present line is a subheading.
+  - ~v~ =outline-move-subtree-down=: Move the current subtree down past ARG headlines of the same level.
+  - ~^~ =outline-move-subtree-up=: Move the current subtree up past ARG headlines of the same level.
+  - ~b~ =outline-backward-same-level=: Move backward to the ARG’th subheading at same level as this one.
+  - ~f~ =outline-forward-same-level=: Move forward to the ARG’th subheading at same level as this one.
+  - ~p~ =outline-previous-visible-heading=: Move to the previous heading line.
+  - ~n~ =outline-next-visible-heading=: Move to the next visible heading line.
+  - ~SPC~ =outline-mark-subtree=: Mark the current subtree in an outlined document.
+  - ~TAB~ =outline-cycle=: Cycle between ‘hide all’, ‘headings only’ and ‘show all’.
 
 * Identifier
 
   =embark-identifier-map=: Keymap for Embark identifier actions.
 
   - ~RET~ =xref-find-definitions=: Find the definition of the identifier at point.
+  - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
+  - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~s~ =info-lookup-symbol=: Display the definition of SYMBOL, as found in the relevant manual.
@@ -297,6 +307,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
+  - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
@@ -328,7 +340,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~=~ =count-words-region=: Count the number of words in the region.
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~c~ =capitalize-region=: Convert the region to capitalized form.
-  - ~d~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
+  - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
   - ~f~ =fill-region=: Fill each of the paragraphs in the region.
   - ~$~ =ispell-region=: Interactively check a region for spelling errors.
@@ -337,9 +349,14 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-region-map=: Keymap for Embark actions on the active region.
 
-  - ~S~ =embark-sort-map=: Keymap for Embark actions that sort the region
-  - ~D~ =delete-duplicate-lines=: Delete all but one copy of any identical lines in the region.
-  - ~R~ =reverse-region=: Reverse the order of lines in a region.
+  - ~>~ =embark-encode-map=: Keymap for Embark region encoding actions.
+  - ~s~ =embark-sort-map=: Keymap for Embark actions that sort the region
+  - ~v~ =vc-region-history=: Show the history of the region between FROM and TO.
+  - ~'~ =expand-region-abbrevs=: For abbrev occurrence in the region, offer to expand it.
+  - ~h~ =shr-render-region=: Display the HTML rendering of the region between BEGIN and END.
+  - ~b~ =browse-url-of-region=: Ask a WWW browser to display the current region.
+  - ~d~ =delete-duplicate-lines=: Delete all but one copy of any identical lines in the region.
+  - ~r~ =reverse-region=: Reverse the order of lines in a region.
   - ~_~ =calc-grab-sum-across=: 
   - ~:~ =calc-grab-sum-down=: 
   - ~*~ =calc-grab-region=: Parse the region as a vector of numbers and push it on the Calculator stack.
@@ -350,9 +367,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
   - ~o~ =org-table-convert-region=: 
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
-  - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
+  - ~SPC~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
-  - ~r~ =rot13-region=: ROT13 encrypt the region between START and END in current buffer.
   - ~$~ =ispell-region=: Interactively check a region for spelling errors.
   - ~p~ =fill-region-as-paragraph=: Fill the region as one paragraph.
   - ~f~ =fill-region=: Fill each of the paragraphs in the region.
@@ -377,7 +393,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~=~ =count-words-region=: Count the number of words in the region.
   - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~c~ =capitalize-region=: Convert the region to capitalized form.
-  - ~d~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
+  - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
   - ~f~ =fill-region=: Fill each of the paragraphs in the region.
   - ~$~ =ispell-region=: Interactively check a region for spelling errors.
@@ -394,6 +410,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
+  - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
@@ -432,8 +450,9 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
+  - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-
