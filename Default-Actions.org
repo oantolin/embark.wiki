@@ -7,8 +7,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-bookmark-map=: Keymap for Embark bookmark actions.
 
   - ~RET~ =bookmark-jump=: Jump to bookmark BOOKMARK (a point in some file).
-  - ~e~ =bookmark-edit-annotation=: 
-  - ~a~ =bookmark-show-annotation=: 
+  - ~e~ =bookmark-edit-annotation=: Pop up a buffer for editing bookmark BOOKMARK-NAME-OR-RECORD’s annotation.
+  - ~a~ =bookmark-show-annotation=: Display the annotation for BOOKMARK-NAME-OR-RECORD in a buffer.
   - ~f~ =bookmark-jump-other-frame=: Jump to BOOKMARK in another frame.  See ‘bookmark-jump’ for more.
   - ~o~ =bookmark-jump-other-window=: Jump to BOOKMARK in another window.  See ‘bookmark-jump’ for more.
   - ~j~ =bookmark-jump=: Jump to bookmark BOOKMARK (a point in some file).
@@ -94,6 +94,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-file-map=: Keymap for Embark file actions.
 
   - ~RET~ =find-file=: Edit file FILENAME.
+  - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -162,6 +163,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-file-map=: Keymap for Embark file actions.
 
   - ~RET~ =find-file=: Edit file FILENAME.
+  - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -210,6 +212,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-general-map=: Keymap for Embark general actions.
 
+  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~DEL~ =delete-region=: Delete the text between START and END.
   - ~SPC~ =mark=: Return this buffer’s mark value as integer, or nil if never set.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
@@ -362,7 +365,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~+~ =append-to-file=: Append the contents of the region to the end of file FILENAME.
   - ~W~ =write-region=: Write current region into specified file.
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
-  - ~o~ =org-table-convert-region=: 
+  - ~o~ =org-table-convert-region=: Convert region to a table.
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
   - ~SPC~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
@@ -488,3 +491,4 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
+
