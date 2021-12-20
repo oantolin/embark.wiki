@@ -7,8 +7,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-bookmark-map=: Keymap for Embark bookmark actions.
 
   - ~RET~ =bookmark-jump=: Jump to bookmark BOOKMARK (a point in some file).
-  - ~e~ =bookmark-edit-annotation=: Pop up a buffer for editing bookmark BOOKMARK-NAME-OR-RECORD’s annotation.
-  - ~a~ =bookmark-show-annotation=: Display the annotation for BOOKMARK-NAME-OR-RECORD in a buffer.
+  - ~e~ =bookmark-edit-annotation=: 
+  - ~a~ =bookmark-show-annotation=: 
   - ~f~ =bookmark-jump-other-frame=: Jump to BOOKMARK in another frame.  See ‘bookmark-jump’ for more.
   - ~o~ =bookmark-jump-other-window=: Jump to BOOKMARK in another window.  See ‘bookmark-jump’ for more.
   - ~j~ =bookmark-jump=: Jump to bookmark BOOKMARK (a point in some file).
@@ -94,7 +94,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-file-map=: Keymap for Embark file actions.
 
   - ~RET~ =find-file=: Edit file FILENAME.
-  - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -163,7 +162,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-file-map=: Keymap for Embark file actions.
 
   - ~RET~ =find-file=: Edit file FILENAME.
-  - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -212,7 +210,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-general-map=: Keymap for Embark general actions.
 
-  - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
   - ~DEL~ =delete-region=: Delete the text between START and END.
   - ~SPC~ =mark=: Return this buffer’s mark value as integer, or nil if never set.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
@@ -354,7 +351,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~v~ =vc-region-history=: Show the history of the region between FROM and TO.
   - ~'~ =expand-region-abbrevs=: For abbrev occurrence in the region, offer to expand it.
   - ~h~ =shr-render-region=: Display the HTML rendering of the region between BEGIN and END.
-  - ~b~ =browse-url-of-region=: Ask a WWW browser to display the current region.
+  - ~b~ =browse-url-of-region=: Use a web browser to display the current region.
   - ~d~ =delete-duplicate-lines=: Delete all but one copy of any identical lines in the region.
   - ~r~ =reverse-region=: Reverse the order of lines in a region.
   - ~_~ =calc-grab-sum-across=: 
@@ -382,6 +379,41 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~c~ =capitalize-region=: Convert the region to capitalized form.
   - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
+
+* Encode
+
+  =embark-encode-map=: Keymap for Embark region encoding actions.
+
+  - ~C~ =embark-epa-decrypt-region=: Decrypt region between START and END.
+  - ~c~ =epa-encrypt-region=: Encrypt the current region between START and END for RECIPIENTS.
+  - ~U~ =embark-decode-url=: Decode the URI-encoded region between START and END in current buffer.
+  - ~u~ =embark-encode-url=: Properly URI-encode the region between START and END in current buffer.
+  - ~B~ =base64-decode-region=: Base64-decode the region between BEG and END.
+  - ~b~ =base64-encode-region=: Base64-encode the region between BEG and END.
+  - ~F~ =format-decode-region=: Decode the region from some format.
+  - ~f~ =format-encode-region=: Translate the region into some FORMAT.
+  - ~5~ =embark-hash-sha512=: Compute sha512 hash of STR and store it in the kill ring.
+  - ~4~ =embark-hash-sha224=: Compute sha224 hash of STR and store it in the kill ring.
+  - ~3~ =embark-hash-sha384=: Compute sha384 hash of STR and store it in the kill ring.
+  - ~2~ =embark-hash-sha256=: Compute sha256 hash of STR and store it in the kill ring.
+  - ~1~ =embark-hash-sha1=: Compute sha1 hash of STR and store it in the kill ring.
+  - ~m~ =embark-hash-md5=: Compute md5 hash of STR and store it in the kill ring.
+  - ~s~ =studlify-region=: Studlify-case the region.
+  - ~-~ =unmorse-region=: Convert morse coded text in region to ordinary ASCII text.
+  - ~.~ =morse-region=: Convert all text in a given region to morse code.
+  - ~r~ =rot13-region=: ROT13 encrypt the region between START and END in current buffer.
+
+* Sort
+
+  =embark-sort-map=: Keymap for Embark actions that sort the region
+
+  - ~n~ =sort-numeric-fields=: Sort lines in region numerically by the ARGth field of each line.
+  - ~r~ =sort-regexp-fields=: Sort the text in the region lexicographically.
+  - ~p~ =sort-paragraphs=: Sort paragraphs in region alphabetically; argument means descending order.
+  - ~c~ =sort-columns=: Sort lines in region alphabetically by a certain range of columns.
+  - ~f~ =sort-fields=: Sort lines in region lexicographically by the ARGth field of each line.
+  - ~P~ =sort-pages=: Sort pages in region alphabetically; argument means descending order.
+  - ~l~ =sort-lines=: Sort lines in region alphabetically; REVERSE non-nil means descending order.
 
 * Sentence
 
@@ -429,9 +461,9 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-url-map=: Keymap for Embark url actions.
 
-  - ~RET~ =browse-url=: Ask a WWW browser to load URL.
+  - ~RET~ =browse-url=: Open URL using a configurable method.
   - ~e~ =eww=: Fetch URL and render the page.
-  - ~b~ =browse-url=: Ask a WWW browser to load URL.
+  - ~b~ =browse-url=: Open URL using a configurable method.
 
 * Variable
 
