@@ -92,34 +92,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~RET~ =embark-compose-mail=: Compose email to ADDRESS.
   - ~c~ =embark-compose-mail=: Compose email to ADDRESS.
 
-* Environment-Variables
-
-  =embark-file-map=: Keymap for Embark file actions.
-
-  - ~RET~ =find-file=: Edit file FILENAME.
-  - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
-  - ~v~ =embark-vc-file-map=: Keymap for Embark VC file actions.
-  - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
-  - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
-  - ~l~ =load-file=: Load the Lisp file named FILE.
-  - ~W~ =embark-save-relative-path=: Save the relative path to FILE in the kill ring.
-  - ~I~ =embark-insert-relative-path=: Insert relative path to FILE.
-  - ~\~ =embark-recentf-remove=: Remove FILE from the list of recent files.
-  - ~+~ =make-directory=: Create the directory DIR and optionally any nonexistent parent dirs.
-  - ~e~ =embark-eshell=: Run eshell in directory of FILE.
-  - ~=~ =ediff-files=: Run Ediff on a pair of files, FILE-A and FILE-B.
-  - ~m~ =chmod=: Set mode bits of file named FILENAME to MODE (an integer).
-  - ~<~ =insert-file=: Insert contents of file FILENAME into buffer after point.
-  - ~&~ =async-shell-command=: Execute string COMMAND asynchronously in background.
-  - ~!~ =shell-command=: Execute string COMMAND in inferior shell; display output, if any.
-  - ~j~ =embark-dired-jump=: Open dired buffer in directory containg FILE and move to its line.
-  - ~c~ =copy-file=: Copy FILE to NEWNAME.  Both args must be strings.
-  - ~r~ =rename-file=: Rename FILE as NEWNAME.  Both args must be strings.
-  - ~D~ =delete-directory=: Delete the directory named DIRECTORY.  Does not follow symlinks.
-  - ~d~ =delete-file=: Delete file named FILENAME.  If it is a symlink, remove the symlink.
-  - ~o~ =find-file-other-window=: Edit file FILENAME, in another window.
-  - ~f~ =find-file=: Edit file FILENAME.
-
 * Expression
 
   =embark-expression-map=: Keymap for Embark expression actions.
