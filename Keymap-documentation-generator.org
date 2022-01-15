@@ -16,7 +16,7 @@
                   #'string<
                   (append
                    (map-remove (lambda (cat map)
-				 (memq cat '(command environment-variables)))
+				 (memq cat '(minor-mode environment-variables)))
 			       embark-keymap-alist)
                    '((encode . embark-encode-map)
                      (sort . embark-sort-map)
