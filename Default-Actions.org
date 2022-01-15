@@ -45,6 +45,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
   - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
+  - ~K~ =cancel-debug-on-entry=: Undo effect of M-x debug-on-entry on FUNCTION.
+  - ~k~ =debug-on-entry=: Request FUNCTION to invoke debugger each time it is called.
   - ~M~ =elp-restore-function=: 
   - ~m~ =elp-instrument-function=: Instrument FUNSYM for profiling.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
@@ -54,6 +56,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
@@ -95,6 +98,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   - ~RET~ =find-file=: Edit file FILENAME.
   - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
+  - ~v~ =embark-vc-file-map=: Keymap for Embark VC file actions.
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -151,6 +155,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
+  - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
@@ -164,6 +169,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   - ~RET~ =find-file=: Edit file FILENAME.
   - ~x~ =consult-file-externally=: Open FILE externally using the default application of the system.
+  - ~v~ =embark-vc-file-map=: Keymap for Embark VC file actions.
   - ~R~ =byte-recompile-directory=: Recompile every ‘.el’ file in DIRECTORY that needs recompilation.
   - ~b~ =byte-compile-file=: Compile a file of Lisp code named FILENAME into a file of byte code.
   - ~l~ =load-file=: Load the Lisp file named FILE.
@@ -192,6 +198,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
+  - ~K~ =cancel-debug-on-entry=: Undo effect of M-x debug-on-entry on FUNCTION.
+  - ~k~ =debug-on-entry=: Request FUNCTION to invoke debugger each time it is called.
   - ~M~ =elp-restore-function=: 
   - ~m~ =elp-instrument-function=: Instrument FUNSYM for profiling.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
@@ -201,6 +209,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
@@ -239,26 +248,27 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-heading-map=: Keymap for Embark heading actions.
 
-  - ~RET~ =outline-show-subtree=: Show everything after this heading at deeper levels.
-  - ~<~ =outline-promote=: Promote headings higher up the tree.
-  - ~>~ =outline-demote=: Demote headings lower down the tree.
-  - ~d~ =outline-hide-subtree=: Hide everything after this heading at deeper levels.
-  - ~s~ =outline-show-subtree=: Show everything after this heading at deeper levels.
-  - ~u~ =outline-up-heading=: Move to the visible heading line of which the present line is a subheading.
-  - ~v~ =outline-move-subtree-down=: Move the current subtree down past ARG headlines of the same level.
-  - ~^~ =outline-move-subtree-up=: Move the current subtree up past ARG headlines of the same level.
-  - ~b~ =outline-backward-same-level=: Move backward to the ARG’th subheading at same level as this one.
-  - ~f~ =outline-forward-same-level=: Move forward to the ARG’th subheading at same level as this one.
-  - ~p~ =outline-previous-visible-heading=: Move to the previous heading line.
-  - ~n~ =outline-next-visible-heading=: Move to the next visible heading line.
-  - ~SPC~ =outline-mark-subtree=: Mark the current subtree in an outlined document.
-  - ~TAB~ =outline-cycle=: Cycle between ‘hide all’, ‘headings only’ and ‘show all’.
+  - ~RET~ =outline-show-subtree=: 
+  - ~<~ =outline-promote=: 
+  - ~>~ =outline-demote=: 
+  - ~d~ =outline-hide-subtree=: 
+  - ~s~ =outline-show-subtree=: 
+  - ~u~ =outline-up-heading=: 
+  - ~v~ =outline-move-subtree-down=: 
+  - ~^~ =outline-move-subtree-up=: 
+  - ~b~ =outline-backward-same-level=: 
+  - ~f~ =outline-forward-same-level=: 
+  - ~p~ =outline-previous-visible-heading=: 
+  - ~n~ =outline-next-visible-heading=: 
+  - ~SPC~ =outline-mark-subtree=: 
+  - ~TAB~ =outline-cycle=: 
 
 * Identifier
 
   =embark-identifier-map=: Keymap for Embark identifier actions.
 
   - ~RET~ =xref-find-definitions=: Find the definition of the identifier at point.
+  - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
@@ -281,6 +291,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-library-map=: Keymap for operations on Emacs Lisp libraries.
 
   - ~RET~ =find-library=: Find the Emacs Lisp source of LIBRARY.
+  - ~m~ =info-display-manual=: Display an Info buffer displaying MANUAL.
   - ~L~ =locate-library=: Show the precise file name of Emacs library LIBRARY.
   - ~a~ =apropos-library=: List the variables and functions defined by library FILE.
   - ~h~ =finder-commentary=: Display FILE’s commentary section.
@@ -298,6 +309,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
   - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
+  - ~K~ =cancel-debug-on-entry=: Undo effect of M-x debug-on-entry on FUNCTION.
+  - ~k~ =debug-on-entry=: Request FUNCTION to invoke debugger each time it is called.
   - ~M~ =elp-restore-function=: 
   - ~m~ =elp-instrument-function=: Instrument FUNSYM for profiling.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
@@ -307,6 +320,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
@@ -334,6 +348,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-paragraph-map=: Keymap for Embark actions for dealing with paragraphs.
 
+  - ~R~ =repunctuate-sentences=: Put two spaces at the end of sentences from point to the end of buffer.
   - ~p~ =backward-paragraph=: Move backward to start of paragraph.
   - ~n~ =forward-paragraph=: Move forward to end of paragraph.
   - ~t~ =transpose-paragraphs=: Interchange the current paragraph with the next one.
@@ -351,10 +366,11 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   - ~>~ =embark-encode-map=: Keymap for Embark region encoding actions.
   - ~s~ =embark-sort-map=: Keymap for Embark actions that sort the region
+  - ~R~ =repunctuate-sentences=: Put two spaces at the end of sentences from point to the end of buffer.
   - ~v~ =vc-region-history=: Show the history of the region between FROM and TO.
   - ~'~ =expand-region-abbrevs=: For abbrev occurrence in the region, offer to expand it.
   - ~h~ =shr-render-region=: Display the HTML rendering of the region between BEGIN and END.
-  - ~b~ =browse-url-of-region=: Use a web browser to display the current region.
+  - ~b~ =browse-url-of-region=: Ask a WWW browser to display the current region.
   - ~d~ =delete-duplicate-lines=: Delete all but one copy of any identical lines in the region.
   - ~r~ =reverse-region=: Reverse the order of lines in a region.
   - ~_~ =calc-grab-sum-across=: 
@@ -365,7 +381,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~+~ =append-to-file=: Append the contents of the region to the end of file FILENAME.
   - ~W~ =write-region=: Write current region into specified file.
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
-  - ~o~ =org-table-convert-region=: Convert region to a table.
+  - ~o~ =org-table-convert-region=: 
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
   - ~SPC~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
@@ -445,6 +461,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
@@ -464,9 +481,9 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
   =embark-url-map=: Keymap for Embark url actions.
 
-  - ~RET~ =browse-url=: Open URL using a configurable method.
+  - ~RET~ =browse-url=: Ask a WWW browser to load URL.
   - ~e~ =eww=: Fetch URL and render the page.
-  - ~b~ =browse-url=: Open URL using a configurable method.
+  - ~b~ =browse-url=: Ask a WWW browser to load URL.
 
 * Variable
 
@@ -485,10 +502,10 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
+  - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
   - ~p~ =embark-previous-symbol=: Jump to previous occurrence SYMBOL.
   - ~n~ =embark-next-symbol=: Jump to next occurrence of SYMBOL.
   - ~r~ =xref-find-references=: Find references to the identifier at point.
   - ~H~ =embark-toggle-highlight=: Toggle symbol highlighting using ‘highlight-symbol-at-point’.
-
