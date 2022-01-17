@@ -15,6 +15,14 @@ In some programming languages like Rust or Ruby identifier styles are mixed. Som
 (add-to-list 'embark-repeat-actions #'string-inflection-cycle) ;; repeatable action!
 ```
 
+## Heading actions
+
+The [titlecase](https://github.com/duckwork/titlecase.el) package helps with capitalizing English headlines. It can be useful to bind the command `titlecase-line` in the `embark-heading-map`. Furthermore there is a `titlecase-region` command which could go to the `embark-region-map`.
+
+``` elisp
+(define-key embark-heading-map "t" #'titlecase-line)
+```
+
 ## File actions
 
 You can bind these in `embark-file-map`.
