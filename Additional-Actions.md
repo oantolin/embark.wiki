@@ -2,7 +2,7 @@ This page lists examples of additional actions that might be useful. Bind action
 
 ## Identifier/symbol actions
 
-The [symbol-ovelay](https://github.com/wolray/symbol-overlay) package is useful to create persistent symbol/identifier highlighting overlays. Embark already comes with `embark-toggle-highlight` for this purpose, but symbol-overlay comes with a few more capabilities, like renaming the marked identifier and jumping between them. symbol-overlay realizes this feature with a local keymap bound to the overlays.
+The [symbol-overlay](https://github.com/wolray/symbol-overlay) package is useful to create persistent symbol/identifier overlay highlights. Embark already comes with `embark-toggle-highlight` for this purpose, but symbol-overlay has a few more capabilities, like renaming the marked identifier and jumping between them. symbol-overlay realizes this feature with a local keymap bound to the overlays.
 
 ``` elisp
 (define-key embark-identifier-map "y" #'symbol-overlay-put)
