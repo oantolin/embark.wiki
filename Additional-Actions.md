@@ -1,5 +1,20 @@
 This page lists examples of additional actions that might be useful. Bind actions in the maps of `embark-keymap-alist` to make use of them within embark.
 
+## Identifier/symbol actions
+
+The [symbol-ovelay](https://github.com/wolray/symbol-overlay) package is useful to create persistent symbol/identifier highlighting overlays. Embark already comes with `embark-toggle-highlight` for this purpose, but symbol-overlay comes with a few more capabilities, like renaming the marked identifier and jumping between them. symbol-overlay realizes this feature with a local keymap bound to the overlays.
+
+``` elisp
+(define-key embark-identifier-map "y" #'symbol-overlay-put)
+```
+
+In some programming languages like Rust or Ruby identifier styles are mixed. Sometimes it can be useful to cycle between the styles using the [string-inflection](https://github.com/akicho8/string-inflection) package.
+
+``` elisp
+(define-key embark-identifier-map "-" #'string-inflection-cycle)
+(add-to-list 'embark-repeat-actions #'string-inflection-cycle) ;; repeatable action!
+```
+
 ## File actions
 
 You can bind these in `embark-file-map`.
