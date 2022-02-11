@@ -58,7 +58,6 @@ Don't forget you have to install them as well as `quelpa-use-package` to use `:q
 
 ```elisp
 (use-package embark
-  :after (sudo-edit vlf)
   :bind
   (:map
    minibuffer-local-completion-map
