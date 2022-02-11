@@ -265,3 +265,24 @@ For those who use [outshine-mode](https://github.com/alphapapa/outshine), a simp
     (outshine-narrow-to-subtree)
     (outline-show-subtree))
 ```
+
+## Elisp expression/variable actions
+
+Sometimes it's useful to `embark-act` on the result of an Elisp expression, not on the expression itself. For example one might have code like this:
+
+``` elisp
+(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+```
+
+By default there is no easy way to evaluate the inner expression and invoke `embark-act` on it to open the actual file. The following action provides exactly this:
+
+``` elisp
+(defun embark-act-with-eval (expression)
+  "Evaluate EXPRESSION and call `embark-act' on the result."
+  (interactive "sExpression: ")
+  (with-temp-buffer
+    (insert (eval (read expression)))
+    (embark-act)))
+```
+
+Bind it in `embark-variable-map` and `embark-expression-map` for best results.
