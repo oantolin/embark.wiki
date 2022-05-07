@@ -1,5 +1,43 @@
 This page lists example of additional configuration that might be useful to use with `embark`.
 
+## Make `h` display help for the thing at point in more modes
+
+(Or more generally: remap commands to make the same action bindings useful in more contexts.)
+
+Embark has `h` bound to `display-local-help` in the action map for identifiers. So you can remap `display-local-help` to a command that's appropriate to each major mode. The command you remap to should be of one of two types: it can provide help for the identifier at point, or it can prompt for an identifier and show help for it.
+
+For example in shell-related modes (either for editing scripts or for running a shell), you can remap `display-local-help` to `man`:
+
+```elisp
+(with-eval-after-load 'shell
+  (define-key shell-mode-map [remap display-local-help] #'man))
+(with-eval-after-load 'sh-script
+  (define-key sh-mode-map [remap display-local-help] #'man))
+(with-eval-after-load 'esh-mode
+  (define-key eshell-mode-map [remap display-local-help] #'man))
+```
+
+For eshell, the `h` action will still use `describe-symbol` on Emacs Lisp symbols.
+
+Other examples:
+
+- In cperl-mode remapping to `cperl-perldoc`.
+- In Slime or SLY remapping to `slime-describe-symbol` or `sly-describe-symbol`. In these modes you probably also will want further remappings:
+  
+```elisp
+(with-eval-after-load 'sly
+  (let ((map sly-editing-mode-map))
+    (define-key map [remap display-local-help] #'sly-describe-symbol)
+    (define-key map [remap embark-pp-eval-defun] #'sly-compile-defun)
+    (define-key map [remap pp-macroexpand-expression] #'sly-expand-1)
+    (define-key map [remap pp-eval-expression] #'sly-interactive-eval)
+    (define-key map [remap xref-find-definitions] #'sly-edit-definition))
+```
+
+This makes those Embark Emacs Lisp bindings work on Common Lisp code too.
+
+(The slime version should be totally analogous, but I haven't tested it.)
+
 ## Use which-key like a key menu prompt
 
 The built-in `embark-verbose-indicator` displays actions in a buffer along with their keybindings and the first line of their docstrings. Users desiring a more compact display can use which-key instead with the following configuration:
