@@ -20,7 +20,8 @@ In some programming languages like Rust or Ruby identifier styles are mixed. Som
 The [titlecase](https://github.com/duckwork/titlecase.el) package helps with capitalizing English headlines. It can be useful to bind the command `titlecase-line` in the `embark-heading-map`. Furthermore there is a `titlecase-region` command which could go to the `embark-region-map`.
 
 ``` elisp
-(define-key embark-heading-map "t" #'titlecase-line)
+(define-key embark-heading-map "T" #'titlecase-line)
+(define-key embark-region-map "T" #'titlecase-region)
 ```
 
 ## File actions
