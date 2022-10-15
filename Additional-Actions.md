@@ -337,3 +337,29 @@ These are some convenient bindings for smerge. Copied from this [nice comment](h
 (add-to-list 'embark-repeat-actions 'smerge-next)
 (add-to-list 'embark-repeat-actions 'smerge-prev)
 ```
+
+
+## Pull target into minibuffer _after_ a command has started
+
+It is possible to write an action to, in effect, reverse `embark-act`'s target-action ordering.
+
+As a concrete example, say you are looking at the Magit status view for a repo, and you decide that you want to check out a particular commit by its hash. So you hit `b b`, running `magit-checkout`, which wants to read the hash value in the minibuffer. Then you realize that you have the hash already written out in another open buffer. You switch to that buffer and run `embark-act` on the hash. The `magit-checkout` prompt is still active and Embark has the value you want. How do you put them together?
+
+The new action needs to take the target and insert it into the minibuffer that's being used for `magit-checkout`'s prompt. This turns out to be quite simple. The key is that after the Embark action has its input any minibuffer it used is gone, so its body can access the existing active minibuffer. Here is a suggested [implementation by @minad](https://github.com/oantolin/embark/issues/549#issuecomment-1279784794):
+
+``` emacs-lisp
+(defun embark-inject (str)
+  (interactive "sString: ")
+  (let ((win (active-minibuffer-window)))
+    (unless win
+      (user-error "No active minibuffer"))
+    (select-window win)
+    (delete-minibuffer-contents)
+    (insert str)))
+
+(define-key embark-general-map "I" #'embark-inject)
+```
+
+This could also be written as a non-interactive function.
+
+Of course, with Embark's built-in actions you could use `embark-copy-as-kill` (bound to `w` in `embark-general-map`) and then do a normal yank into the active minibuffer, although this will leave the target in your kill ring.
