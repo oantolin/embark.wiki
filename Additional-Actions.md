@@ -12,6 +12,7 @@ The `embark-general-map` is generally available for most target types.  The foll
     (browse-url
      (format "http://google.com/search?q=%s" term)))
 
+;; inside a use-package, bind to general-map
 :bind
    (:map embark-symbol-map
     ("G" . my/embark-google-search))
