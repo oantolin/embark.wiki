@@ -1,5 +1,23 @@
 This page lists examples of additional actions that might be useful. Bind actions in the maps of `embark-keymap-alist` to make use of them within embark.
 
+## General actions
+
+### Search Google
+
+The `embark-general-map` is generally available for most target types.  The following action allows you to search for things on google, using your configured browser:
+
+```elisp
+(defun my/embark-google-search (term)
+    (interactive "Search Term: ")
+    (browse-url
+     (format "http://google.com/search?q=%s" term)))
+
+:bind
+   (:map embark-symbol-map
+    ("G" . my/embark-google-search))
+```
+
+
 ## Identifier/symbol actions
 
 The [symbol-overlay](https://github.com/wolray/symbol-overlay) package is useful to create persistent symbol/identifier overlay highlights. Embark already comes with `embark-toggle-highlight` for this purpose, but symbol-overlay has a few more capabilities, like renaming the marked identifier and jumping between them. symbol-overlay realizes this feature with a local keymap bound to the overlays.
