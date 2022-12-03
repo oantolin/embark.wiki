@@ -8,7 +8,7 @@ The `embark-general-map` is generally available for most target types.  The foll
 
 ```elisp
 (defun my/embark-google-search (term)
-    (interactive "Search Term: ")
+    (interactive "sSearch Term: ")
     (browse-url
      (format "http://google.com/search?q=%s" term)))
 
