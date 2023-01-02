@@ -262,7 +262,7 @@ You can use `embark-act` as a leader key to perform actions on the current buffe
       ("C-=" ediff-files)
       ("!" shell-command)
       ("&" async-shell-command)
-      ("x" consult-file-externally)
+      ("x" embark-open-externally)
       ("c" copy-file)
       ("k" kill-buffer)
       ("z" bury-buffer)
