@@ -20,7 +20,7 @@ The `embark-general-map` is generally available for most target types.  The foll
     ...
 
 ```
-## Run the default action but in another window
+## Run the default action in another window
 
 This one is slightly tricky to implement: there is an internal embark function called `embark-default--action` which computes the default, but it takes as argument the target type, which actions don't have access to. What we can do is have a dummy action that does nothing, with an around action hook that does all the work, since hooks do have access to the target type. The hook just needs to split the window, look up the default action and replace the dummy action with it.
 
