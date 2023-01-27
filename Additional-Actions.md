@@ -20,7 +20,27 @@ The `embark-general-map` is generally available for most target types.  The foll
     ...
 
 ```
+## Run the default action but in another window
 
+This one is slightly tricky to implement: there is an internal embark function called `embark-default--action` which computes the default, but it takes as argument the target type, which actions don't have access to. What we can do is have a dummy action that does nothing, with an around action hook that does all the work, since hooks do have access to the target type. The hook just needs to split the window, look up the default action and replace the dummy action with it.
+
+```elisp
+(defun embark-default-action-in-other-window ()
+  "Run the default embark action in another window."
+  (interactive))
+
+(cl-defun run-default-action-in-other-window
+    (&rest rest &key run type &allow-other-keys)
+  (let ((default-action (embark--default-action type)))
+    (split-window-below) ; or your preferred way to split
+    (funcall run :action default-action :type type rest)))
+
+(setf (alist-get 'embark-default-action-in-other-window
+                 embark-around-action-hooks)
+      '(run-default-action-in-other-window))
+
+(define-key embark-general-map "O" #'embark-default-action-in-other-window) ; or whatever key you prefer
+```
 
 ## Identifier/symbol actions
 
