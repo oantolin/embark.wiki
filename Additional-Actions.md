@@ -217,12 +217,13 @@ Here's the code:
   (let ((last-kbd-macro (kbd kmacro)))
     (kmacro-bind-to-key nil)))
 
-(embark-define-keymap embark-kmacro-map
-  "Actions on kmacros."
-  ("RET" embark-kmacro-run)
-  ("s" embark-kmacro-save)
-  ("n" embark-kmacro-name)
-  ("b" embark-kmacro-bind))
+(defvar-keymap embark-kmacro-map
+  :doc "Actions on kmacros."
+  :parent embark-general-map
+  "RET" #'embark-kmacro-run
+  "s" #'embark-kmacro-save
+  "n" #'embark-kmacro-name
+  "b" #'embark-kmacro-bind)
 
 (add-to-list 'embark-keymap-alist '(kmacro . embark-kmacro-map))
 ```
