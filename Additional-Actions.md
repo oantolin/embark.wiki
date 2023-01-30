@@ -177,16 +177,16 @@ for embark-quit-after-action=nil (or set to an alist).
 ## Password-store actions using [password-store.el](https://git.zx2c4.com/password-store/tree/contrib/emacs/password-store.el)
 
 ```elisp
-  (embark-define-keymap embark-password-store-actions
-    "Keymap for actions for password-store."
-    ("c" password-store-copy)
-    ("f" password-store-copy-field)
-    ("i" password-store-insert)
-    ("I" password-store-generate)
-    ("r" password-store-rename)
-    ("e" password-store-edit)
-    ("k" password-store-remove)
-    ("U" password-store-url))
+  (defvar-keymap embark-password-store-actions
+    :doc "Keymap for actions for password-store."
+    "c" #'password-store-copy
+    "f" #'password-store-copy-field
+    "i" #'password-store-insert
+    "I" #'password-store-generate
+    "r" #'password-store-rename
+    "e" #'password-store-edit
+    "k" #'password-store-remove
+    "U" #'password-store-url)
 
   (add-to-list 'embark-keymap-alist '(password-store . embark-password-store-actions))
 
