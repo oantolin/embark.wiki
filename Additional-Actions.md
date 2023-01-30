@@ -157,16 +157,17 @@ for embark-quit-after-action=nil (or set to an alist).
 ## Package actions using straight.el
 
 ```elisp
-(embark-define-keymap embark-straight-map
-  ("u" straight-visit-package-website)
-  ("r" straight-get-recipe)
-  ("i" straight-use-package)
-  ("c" straight-check-package)
-  ("F" straight-pull-package)
-  ("f" straight-fetch-package)
-  ("p" straight-push-package)
-  ("n" straight-normalize-package)
-  ("m" straight-merge-package))
+(defvar-keymap embark-straight-map
+  :parent embark-general-map
+  "u" #'straight-visit-package-website
+  "r" #'straight-get-recipe
+  "i" #'straight-use-package
+  "c" #'straight-check-package
+  "F" #'straight-pull-package
+  "f" #'straight-fetch-package
+  "p" #'straight-push-package
+  "n" #'straight-normalize-package
+  "m" #'straight-merge-package)
 
 (add-to-list 'embark-keymap-alist '(straight . embark-straight-map))
 
