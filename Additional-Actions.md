@@ -121,39 +121,6 @@ Simpler sudo edit which doesn't cover all the edge cases:
                      (expand-file-name (read-file-name "Find file as root: ")))))
 ```
 
-## Actions for Prot's TMR (TMR may ring)
-
-See https://git.sr.ht/~protesilaos/tmr and https://protesilaos.com/emacs/tmr.
-
-```elisp
-
-(defvar tmr-action-map
-  (let ((map (make-sparse-keymap)))
-    (define-key map "k" #'tmr-remove)
-    (define-key map "r" #'tmr-remove)
-    (define-key map "R" #'tmr-remove-finished)
-    (define-key map "c" #'tmr-clone)
-    (define-key map "e" #'tmr-edit-description)
-    (define-key map "s" #'tmr-reschedule)
-    map))
-
-(with-eval-after-load 'embark
-  (add-to-list 'embark-keymap-alist '(tmr-timer . tmr-action-map))
-  (cl-loop
-   for cmd the key-bindings of tmr-action-map
-   if (commandp cmd) do
-   (add-to-list 'embark-post-action-hooks (list cmd 'embark--restart))))
-```
-
-The restarting configuration is optional, so in the simplest case it
-should be sufficient to register the keymap. Restarting is only useful
-for embark-quit-after-action=nil (or set to an alist).
-
-```elisp
-(with-eval-after-load 'embark
-  (add-to-list 'embark-keymap-alist '(tmr-timer . tmr-action-map)))
-```
-
 ## Package actions using straight.el
 
 ```elisp
