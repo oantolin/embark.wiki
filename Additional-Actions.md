@@ -287,9 +287,9 @@ This adds an action in `consult-outline` to narrow to the selected heading and e
    (deactivate-mark))
   (outline-show-subtree))
 
-(embark-define-keymap embark-consult-outline-map
-  "Keymap for embark actions in `consult-outline'."
-  ("r" my/consult-outline-narrow-heading))
+(defvar-keymap embark-consult-outline-map
+  :doc "Keymap for embark actions in `consult-outline'."
+  "r" #'my/consult-outline-narrow-heading)
 
 (defun with-embark-consult-outline-map (fn &rest args)
   "Let-bind `embark-keymap-alist' to include `consult-location'."
