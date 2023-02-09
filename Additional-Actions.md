@@ -270,7 +270,7 @@ Now running `embark-act` anywhere in a buffer should present these actions on th
 (global-set-key (kbd "C-c o") 'embark-act-on-buffer-file)
 ```
 
-Now `embark-act-on-buffer-file` functions like a leader-key for file/buffer actions.
+Now `embark-act-on-buffer-file` functions like a leader-key for file/buffer actions.  Note: Emacs 28 added a `ctl-x-x-map` for buffer actions with more ideas for bindings here.
 
 ## Narrow to heading in `consult-outline`
 
