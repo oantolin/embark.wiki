@@ -346,8 +346,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~b~ =browse-url-of-region=: Use a web browser to display the current region.
   - ~d~ =delete-duplicate-lines=: Delete all but one copy of any identical lines in the region.
   - ~r~ =reverse-region=: Reverse the order of lines in a region.
-  - ~_~ =calc-grab-sum-across=: 
-  - ~:~ =calc-grab-sum-down=: 
+  - ~_~ =calc-grab-sum-across=: Parse a rectangle as a matrix of numbers and sum its rows.
+  - ~:~ =calc-grab-sum-down=: Parse a rectangle as a matrix of numbers and sum its columns.
   - ~*~ =calc-grab-region=: Parse the region as a vector of numbers and push it on the Calculator stack.
   - ~n~ =narrow-to-region=: Restrict editing in this buffer to the current region.
   - ~m~ =apply-macro-to-region-lines=: Apply last keyboard macro to all lines in the region.
@@ -691,4 +691,3 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~e~ =eww=: Fetch URL and render the page.
   - ~d~ =embark-download-url=: Download URL to ‘eww-download-directory’.
   - ~b~ =browse-url=: Open URL using a configurable method.
-
