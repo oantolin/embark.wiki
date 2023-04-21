@@ -46,11 +46,11 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
   - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
-  - ~T~ =untrace-function=: Untraces FUNCTION and possibly activates all remaining advice.
+  - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
   - ~K~ =cancel-debug-on-entry=: Undo effect of M-x debug-on-entry on FUNCTION.
   - ~k~ =debug-on-entry=: Request FUNCTION to invoke debugger each time it is called.
-  - ~M~ =elp-restore-function=:
+  - ~M~ =elp-restore-function=: 
   - ~m~ =elp-instrument-function=: Instrument FUNSYM for profiling.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -58,8 +58,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
-  - ~-~ =string-inflection-all-cycle=: foo_bar => FOO_BAR => FooBar => fooBar => foo-bar => Foo_Bar => foo_bar
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
   - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
@@ -76,7 +74,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~N~ =narrow-to-defun=: Make text outside current defun invisible.
   - ~o~ =checkdoc-defun=: Examine the doc string of the function or variable under point.
   - ~D~ =edebug-defun=: Evaluate the top level form point is in, stepping through with Edebug.
-  - ~l~ =elint-defun=: Lint the function at point.
+  - ~l~ =elint-defun=: 
   - ~c~ =compile-defun=: Compile and evaluate the current top-level form.
   - ~e~ =embark-pp-eval-defun=: Run ‘eval-defun’ and pretty print the result.
   - ~p~ =backward-list=: Move backward across one balanced group of parentheses.
@@ -126,13 +124,11 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~+~ =make-face-bold=: Make the font of FACE be bold, if possible.
   - ~c~ =customize-face=: Customize FACE, which should be a face name or nil.
   - ~h~ =describe-face=: Display the properties of face FACE on FRAME.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
   - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
@@ -162,7 +158,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~$~ =eshell=: Create an interactive Eshell buffer.
   - ~&~ =async-shell-command=: Execute string COMMAND asynchronously in background.
   - ~!~ =shell-command=: Execute string COMMAND in inferior shell; display output, if any.
-  - ~j~ =embark-dired-jump=: Open Dired buffer in directory containg FILE and move to its line.
+  - ~j~ =embark-dired-jump=: Open Dired buffer in directory containing FILE and move to its line.
   - ~c~ =copy-file=: Copy FILE to NEWNAME.  Both args must be strings.
   - ~r~ =rename-file=: Rename FILE as NEWNAME.  Both args must be strings.
   - ~D~ =delete-directory=: Delete the directory named DIRECTORY.  Does not follow symlinks.
@@ -184,21 +180,18 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-function-map=: Keymap for Embark function actions.
 
   - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
-  - ~T~ =untrace-function=: Untraces FUNCTION and possibly activates all remaining advice.
+  - ~T~ =untrace-function=: 
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
   - ~K~ =cancel-debug-on-entry=: Undo effect of M-x debug-on-entry on FUNCTION.
   - ~k~ =debug-on-entry=: Request FUNCTION to invoke debugger each time it is called.
-  - ~M~ =elp-restore-function=:
+  - ~M~ =elp-restore-function=: 
   - ~m~ =elp-instrument-function=: Instrument FUNSYM for profiling.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
-  - ~-~ =string-inflection-all-cycle=: foo_bar => FOO_BAR => FooBar => fooBar => foo-bar => Foo_Bar => foo_bar
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
   - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
@@ -212,8 +205,9 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-general-map=: Keymap for Embark general actions.
 
   - ~C~ =embark-consult-search-map=: Keymap for all Consult search commands.
+  - ~SPC~ =embark-select=: Add or remove the target from the current buffer’s selection.
   - ~DEL~ =delete-region=: Delete the text between START and END.
-  - ~SPC~ =mark=: Return this buffer’s mark value as integer, or nil if never set.
+  - ~C-SPC~ =mark=: Return this buffer’s mark value as integer, or nil if never set.
   - ~C-s~ =embark-isearch=: Prompt for string in the minibuffer and start isearch.
   - ~A~ =embark-act-all=: Prompt the user for an action and perform it on each candidate.
   - ~B~ =embark-become=: Make current command become a different command.
@@ -246,8 +240,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~o~ =consult-outline=: Jump to an outline heading, obtained by matching against ‘outline-regexp’.
   - ~F~ =consult-locate=: Search with ‘locate’ for files which match input given INITIAL input.
   - ~f~ =consult-find=: Search for files in DIR matching input regexp given INITIAL input.
-  - ~G~ =consult-git-grep=: Search with ‘git grep’ for files in DIR where the content matches a regexp.
-  - ~r~ =consult-ripgrep=: Search with ‘rg’ for files in DIR where the content matches a regexp.
+  - ~G~ =consult-git-grep=: Search with ‘git grep’ for files in DIR with INITIAL input.
+  - ~r~ =consult-ripgrep=: Search with ‘rg’ for files in DIR with INITIAL input.
   - ~g~ =consult-grep=: Search with ‘grep’ for files in DIR where the content matches a regexp.
 
 * Heading
@@ -266,7 +260,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~f~ =outline-forward-same-level=: Move forward to the ARG’th subheading at same level as this one.
   - ~p~ =outline-previous-visible-heading=: Move to the previous heading line.
   - ~n~ =outline-next-visible-heading=: Move to the next visible heading line.
-  - ~SPC~ =outline-mark-subtree=: Mark the current subtree in an outlined document.
+  - ~C-SPC~ =outline-mark-subtree=: Mark the current subtree in an outlined document.
   - ~TAB~ =outline-cycle=: Cycle visibility state of the current heading line’s body.
 
 * Identifier
@@ -274,9 +268,6 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-identifier-map=: Keymap for Embark identifier actions.
 
   - ~RET~ =xref-find-definitions=: Find the definition of the identifier at point.
-  - ~-~ =string-inflection-all-cycle=: foo_bar => FOO_BAR => FooBar => fooBar => foo-bar => Foo_Bar => foo_bar
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
@@ -313,7 +304,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-package-map=: Keymap for Embark package actions.
 
   - ~RET~ =describe-package=: Display the full documentation of PACKAGE (a symbol).
-  - ~M~ =elp-restore-package=:
+  - ~M~ =elp-restore-package=: 
   - ~m~ =elp-instrument-package=: Instrument for profiling, all functions which start with PREFIX.
   - ~g~ =package-refresh-contents=: Download descriptions of all configured ELPA packages.
   - ~a~ =package-autoremove=: Remove packages that are no longer needed.
@@ -334,7 +325,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~n~ =forward-paragraph=: Move forward to end of paragraph.
   - ~t~ =transpose-paragraphs=: Interchange the current paragraph with the next one.
   - ~=~ =count-words-region=: Count the number of words in the region.
-  - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
+  - ~F~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~c~ =capitalize-region=: Convert the region to capitalized form.
   - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
@@ -355,8 +346,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~b~ =browse-url-of-region=: Use a web browser to display the current region.
   - ~d~ =delete-duplicate-lines=: Delete all but one copy of any identical lines in the region.
   - ~r~ =reverse-region=: Reverse the order of lines in a region.
-  - ~_~ =calc-grab-sum-across=: Parse a rectangle as a matrix of numbers and sum its rows.
-  - ~:~ =calc-grab-sum-down=: Parse a rectangle as a matrix of numbers and sum its columns.
+  - ~_~ =calc-grab-sum-across=: 
+  - ~:~ =calc-grab-sum-down=: 
   - ~*~ =calc-grab-region=: Parse the region as a vector of numbers and push it on the Calculator stack.
   - ~n~ =narrow-to-region=: Restrict editing in this buffer to the current region.
   - ~m~ =apply-macro-to-region-lines=: Apply last keyboard macro to all lines in the region.
@@ -365,7 +356,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~;~ =comment-or-uncomment-region=: Call ‘comment-region’, unless the region only consists of comments,
   - ~o~ =org-table-convert-region=: Convert region to a table.
   - ~t~ =transpose-regions=: Transpose region STARTR1 to ENDR1 with STARTR2 to ENDR2.
-  - ~SPC~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
+  - ~F~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~=~ =count-words-region=: Count the number of words in the region.
   - ~$~ =ispell-region=: Interactively check a region for spelling errors.
   - ~p~ =fill-region-as-paragraph=: Fill the region as if it were a single paragraph.
@@ -426,7 +417,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~n~ =forward-sentence=: Move forward to next end of sentence.  With argument, repeat.
   - ~t~ =transpose-sentences=: Interchange the current sentence with the next one.
   - ~=~ =count-words-region=: Count the number of words in the region.
-  - ~s~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
+  - ~F~ =whitespace-cleanup-region=: Cleanup some blank problems at region.
   - ~c~ =capitalize-region=: Convert the region to capitalized form.
   - ~l~ =downcase-region=: Convert the region to lower case.  In programs, wants two arguments.
   - ~u~ =upcase-region=: Convert the region to upper case.  In programs, wants two arguments.
@@ -438,15 +429,12 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-symbol-map=: Keymap for Embark symbol actions.
 
   - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
-  - ~-~ =string-inflection-all-cycle=: foo_bar => FOO_BAR => FooBar => fooBar => foo-bar => Foo_Bar => foo_bar
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
   - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
@@ -466,10 +454,10 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
 
 * Unicode Name
 
-  =embark-unicode-name-map=: Keymap for Embark unicode name actions.
+  =embark-unicode-name-map=: Keymap for Embark Unicode name actions.
 
   - ~RET~ =insert-char=: Insert COUNT copies of CHARACTER.
-  - ~W~ =embark-save-unicode-character=: Save unicode character CHAR to kill ring.
+  - ~W~ =embark-save-unicode-character=: Save Unicode character CHAR to kill ring.
   - ~I~ =insert-char=: Insert COUNT copies of CHARACTER.
 
 * Url
@@ -492,15 +480,12 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~u~ =customize-variable=: Customize SYMBOL, which must be a user option.
   - ~c~ =customize-set-variable=: Set the default for VARIABLE to VALUE, and return VALUE.
   - ~=~ =set-variable=: Set VARIABLE to VALUE.  VALUE is a Lisp object.
-  - ~l~ =lexic-search=: Search WORD through the command line tool lexic.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
   - ~e~ =pp-eval-expression=: Evaluate EXPRESSION and pretty-print its value.
   - ~d~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
   - ~s~ =embark-info-lookup-symbol=: Display the definition of SYMBOL, from the Elisp manual.
   - ~h~ =describe-symbol=: Display the full documentation of SYMBOL.
-  - ~-~ =string-inflection-all-cycle=: foo_bar => FOO_BAR => FooBar => fooBar => foo-bar => Foo_Bar => foo_bar
-  - ~y~ =symbol-overlay-put=: Toggle all overlays of symbol at point.
   - ~o~ =occur=: Show all lines in the current buffer containing a match for REGEXP.
   - ~$~ =ispell-word=: Check spelling of word under or before the cursor.
   - ~'~ =expand-abbrev=: Expand the abbrev before point, if there is an abbrev there.
@@ -571,7 +556,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~$~ =eshell=: Create an interactive Eshell buffer.
   - ~&~ =async-shell-command=: Execute string COMMAND asynchronously in background.
   - ~!~ =shell-command=: Execute string COMMAND in inferior shell; display output, if any.
-  - ~j~ =embark-dired-jump=: Open Dired buffer in directory containg FILE and move to its line.
+  - ~j~ =embark-dired-jump=: Open Dired buffer in directory containing FILE and move to its line.
   - ~c~ =copy-file=: Copy FILE to NEWNAME.  Both args must be strings.
   - ~r~ =rename-file=: Rename FILE as NEWNAME.  Both args must be strings.
   - ~D~ =delete-directory=: Delete the directory named DIRECTORY.  Does not follow symlinks.
@@ -579,6 +564,38 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~o~ =find-file-other-window=: Edit file FILENAME, in another window.
   - ~F~ =find-file-literally=: Visit file FILENAME with no conversion of any kind.
   - ~f~ =find-file=: Edit file FILENAME.
+
+* Org Heading
+
+  =embark-org-heading-map=: Keymap for actions on Org headings.
+
+  - ~RET~ =org-todo=: Change the TODO state of an item.
+  - ~L~ =org-store-link=: Store a link to the current location.
+  - ~H~ =org-insert-todo-heading-respect-content=: Insert TODO heading with ‘org-insert-heading-respect-content’ set to t.
+  - ~h~ =org-insert-heading-respect-content=: Insert heading with ‘org-insert-heading-respect-content’ set to t.
+  - ~a~ =org-archive-subtree-default-with-confirmation=: Archive the current subtree with the default command.
+  - ~R~ =org-refile=: Move the entry or entries at point to another heading.
+  - ~S~ =org-sort=: Call ‘org-sort-entries’, ‘org-table-sort-lines’ or ‘org-sort-list’.
+  - ~r~ =org-metaright=: Demote heading, list item at point or move table column right.
+  - ~l~ =org-metaleft=: Promote heading, list item at point or move table column left.
+  - ~N~ =org-narrow-to-subtree=: Narrow buffer to the current subtree.
+  - ~k~ =org-cut-subtree=: Cut the current subtree into the clipboard.
+  - ~:~ =org-set-tags-command=: Set the tags for the current visible entry.
+  - ~,~ =org-priority=: Change the priority of an item.
+  - ~t~ =org-todo=: Change the TODO state of an item.
+  - ~<~ =outline-promote=: Promote headings higher up the tree.
+  - ~>~ =outline-demote=: Demote headings lower down the tree.
+  - ~d~ =outline-hide-subtree=: Hide everything after this heading at deeper levels.
+  - ~s~ =outline-show-subtree=: Show everything after this heading at deeper levels.
+  - ~u~ =outline-up-heading=: Move to the visible heading line of which the present line is a subheading.
+  - ~v~ =outline-move-subtree-down=: Move the current subtree down past ARG headlines of the same level.
+  - ~^~ =outline-move-subtree-up=: Move the current subtree up past ARG headlines of the same level.
+  - ~b~ =outline-backward-same-level=: Move backward to the ARG’th subheading at same level as this one.
+  - ~f~ =outline-forward-same-level=: Move forward to the ARG’th subheading at same level as this one.
+  - ~p~ =outline-previous-visible-heading=: Move to the previous heading line.
+  - ~n~ =outline-next-visible-heading=: Move to the next visible heading line.
+  - ~C-SPC~ =outline-mark-subtree=: Mark the current subtree in an outlined document.
+  - ~TAB~ =outline-cycle=: Cycle visibility state of the current heading line’s body.
 
 * Org Item
 
@@ -620,6 +637,8 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-org-src-block-map=: Keymap for actions on Org source blocks.
 
   - ~RET~ =org-babel-execute-src-block=: Execute the current source code block and return the result.
+  - ~N~ =org-narrow-to-block=: Narrow buffer to the current block.
+  - ~/~ =org-babel-demarcate-block=: Wrap or split the code in the region or on the point.
   - ~'~ =org-edit-special=: Call a special editor for the element at point.
   - ~l~ =org-babel-load-in-session=: Load the body of the current source-code block.
   - ~s~ =org-babel-switch-to-session=: Switch to the session of the current code block.
@@ -627,7 +646,10 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~n~ =org-babel-next-src-block=: Jump to the next source block.
   - ~p~ =org-babel-previous-src-block=: Jump to the previous source block.
   - ~k~ =org-babel-remove-result-one-or-many=: Remove the result of the current source block.
-  - ~c~ =org-babel-check-src-block=: Check for misspelled header arguments in the current code block.
+  - ~h~ =org-babel-check-src-block=: Check for misspelled header arguments in the current code block.
+  - ~c~ =embark-org-copy-block-contents=: Save contents of source block at point to the ‘kill-ring’.
+  - ~TAB~ =org-indent-block=: Indent the block at point.
+  - ~SPC~ =org-babel-mark-block=: Mark current source block.
 
 * Org Table
 
@@ -669,3 +691,4 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~e~ =eww=: Fetch URL and render the page.
   - ~d~ =embark-download-url=: Download URL to ‘eww-download-directory’.
   - ~b~ =browse-url=: Open URL using a configurable method.
+
