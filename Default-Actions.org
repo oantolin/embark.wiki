@@ -46,11 +46,11 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   - ~b~ =where-is=: Print message listing key sequences that invoke the command DEFINITION.
   - ~I~ =Info-goto-emacs-command-node=: Go to the Info node in the Emacs manual for command COMMAND.
   - ~x~ =execute-extended-command=: Read a command name, then read the arguments and call the command.
-  - ~T~ =untrace-function=: 
+  - ~T~ =untrace-function=: Untraces FUNCTION and possibly activates all remaining advice.
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
   - ~K~ =cancel-debug-on-entry=: Undo effect of M-x debug-on-entry on FUNCTION.
   - ~k~ =debug-on-entry=: Request FUNCTION to invoke debugger each time it is called.
-  - ~M~ =elp-restore-function=: 
+  - ~M~ =elp-restore-function=: Restore an instrumented function to its original definition.
   - ~m~ =elp-instrument-function=: Instrument FUNSYM for profiling.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -180,11 +180,11 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-function-map=: Keymap for Embark function actions.
 
   - ~RET~ =embark-find-definition=: Find definition of Emacs Lisp SYMBOL.
-  - ~T~ =untrace-function=: 
+  - ~T~ =untrace-function=: Untraces FUNCTION and possibly activates all remaining advice.
   - ~t~ =trace-function=: Trace calls to function FUNCTION.
   - ~K~ =cancel-debug-on-entry=: Undo effect of M-x debug-on-entry on FUNCTION.
   - ~k~ =debug-on-entry=: Request FUNCTION to invoke debugger each time it is called.
-  - ~M~ =elp-restore-function=: 
+  - ~M~ =elp-restore-function=: Restore an instrumented function to its original definition.
   - ~m~ =elp-instrument-function=: Instrument FUNSYM for profiling.
   - ~\~ =embark-history-remove=: Remove STR from ‘minibuffer-history-variable’.
   - ~a~ =apropos=: Show all meaningful Lisp symbols whose names match PATTERN.
@@ -304,7 +304,7 @@ Remember that you can use any Emacs command as an Embark action, but for conveni
   =embark-package-map=: Keymap for Embark package actions.
 
   - ~RET~ =describe-package=: Display the full documentation of PACKAGE (a symbol).
-  - ~M~ =elp-restore-package=: 
+  - ~M~ =elp-restore-package=: Remove instrumentation from functions with names starting with PREFIX.
   - ~m~ =elp-instrument-package=: Instrument for profiling, all functions which start with PREFIX.
   - ~g~ =package-refresh-contents=: Download descriptions of all configured ELPA packages.
   - ~a~ =package-autoremove=: Remove packages that are no longer needed.
