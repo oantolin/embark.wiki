@@ -331,25 +331,6 @@ By default there is no easy way to evaluate the inner expression and invoke `emb
 
 Bind it in `embark-variable-map` and `embark-expression-map` for best results.
 
-
-## `smerge` integration
-
-These are some convenient bindings for smerge. Copied from this [nice comment](https://github.com/oantolin/embark/issues/412#issuecomment-973229059).
-
-```
-(defun embark-target-smerge-at-point ()
-  (when-let (((bound-and-true-p smerge-mode))
-             (ov (cl-find-if (lambda (ov) (eq (overlay-get ov 'smerge) 'conflict))
-                             (overlays-at (point)))))
-      `(smerge-diff "conflict" ,(overlay-start ov) . ,(overlay-end ov))))
-
-(add-to-list 'embark-keymap-alist '(smerge-diff . smerge-basic-map))
-(add-to-list 'embark-target-finders 'embark-target-smerge-at-point)
-(add-to-list 'embark-repeat-actions 'smerge-next)
-(add-to-list 'embark-repeat-actions 'smerge-prev)
-```
-
-
 ## Pull target into minibuffer _after_ a command has started
 
 It is possible to write an action to, in effect, reverse `embark-act`'s target-action ordering.
