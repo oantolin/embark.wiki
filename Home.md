@@ -14,10 +14,6 @@ Additionally there is documentation on the [[default actions]] and some suggeste
 ## Embark Keymap Hierarchy
 
 - embark-meta-map
-	- embark-become-help-map
-	- embark-become-file+buffer-map
-	- embark-become-shell-command-map
-	- embark-become-match-map
 	- embark-general-map
 		- embark-region-map
 		- embark-file-map
@@ -43,3 +39,7 @@ Additionally there is documentation on the [[default actions]] and some suggeste
 		- embark-prose-map
 			- embark-sentence-map
 			- embark-paragraph-map
+	- embark-become-help-map
+	- embark-become-file+buffer-map
+	- embark-become-shell-command-map
+	- embark-become-match-map
