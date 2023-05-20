@@ -100,17 +100,17 @@ Because of the way embark-act works, @tarsius's excellent [keycast](https://gith
 
 ```elisp
 (defun store-action-key+cmd (cmd)
-  (setq keycast--this-command-keys (this-single-command-keys)
+  (force-mode-line-update t)
+  (setq this-command cmd
+        keycast--this-command-keys (this-single-command-keys)
         keycast--this-command-desc cmd))
 
 (advice-add 'embark-keymap-prompter :filter-return #'store-action-key+cmd)
 
-(defun force-keycast-update (&rest _)
-  (store-action-key+cmd this-command)
-  (force-mode-line-update t))
+;; version of keycast--update that accepts (and ignores) parameters
+(defun force-keycast-update (&rest _) (keycast--update))
 
-(dolist (cmd '(embark-act embark-become))
-  (advice-add cmd :before #'force-keycast-update))
+(advice-add 'embark-act :before #'force-keycast-update)
 ```
 
 ## Associate commands with actions
