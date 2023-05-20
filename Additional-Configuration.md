@@ -106,6 +106,7 @@ Because of the way embark-act works, @tarsius's excellent [keycast](https://gith
 (advice-add 'embark-keymap-prompter :filter-return #'store-action-key+cmd)
 
 (defun force-keycast-update (&rest _)
+  (store-action-key+cmd this-command)
   (force-mode-line-update t))
 
 (dolist (cmd '(embark-act embark-become))
