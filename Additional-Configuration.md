@@ -101,7 +101,7 @@ Because of the way embark-act works, @tarsius's excellent [keycast](https://gith
 ```elisp
 (defun store-action-key+cmd (cmd)
   (setq keycast--this-command-keys (this-single-command-keys)
-        keycast--this-command cmd))
+        keycast--this-command-desc cmd))
 
 (advice-add 'embark-keymap-prompter :filter-return #'store-action-key+cmd)
 
